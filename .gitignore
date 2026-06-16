@@ -1,0 +1,16 @@
+venv/
+.venv/
+env/
+pycache/
+*.py[cod]
+*.so
+.Python
+db.sqlite3
+*.sqlite3
+*.log
+local_settings.py
+staticfiles/
+.vscode/
+.history/
+.env
+*.env

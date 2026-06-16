@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mis reservas | MiSpot{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div class="ms-icono-xl mx-auto mb-3">
+                <i class="fa-regular fa-calendar-check"></i>
+            </div>
+
+            <span class="ms-etiqueta mb-2">Reservas</span>
+
+            <h1 class="ms-fuente-negrita ms-titulo mb-2">Gestión de reservas</h1>
+            <p class="text-muted fs-5 mb-0">
+                Administra tus viajes y las solicitudes de tus alojamientos.
+            </p>
+        </div>
+
+        <div class="d-flex justify-content-center mb-5">
+            <div class="ms-selector-reserva">
+                <button id="btn-viajes"
+                        class="ms-btn-selector-reserva active"
+                        type="button"
+                        data-ms-reserva-seccion="viajes">
+                    <i class="fa-solid fa-suitcase me-2"></i>
+                    Mis viajes
+                </button>
+
+                <button id="btn-solicitudes"
+                        class="ms-btn-selector-reserva"
+                        type="button"
+                        data-ms-reserva-seccion="solicitudes">
+                    <i class="fa-solid fa-bell me-2"></i>
+                    Solicitudes recibidas
+                </button>
+            </div>
+        </div>
+
+        <div id="seccion-viajes">
+            <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div>
+                    <span class="ms-etiqueta mb-2">
+                        <i class="fa-solid fa-plane-departure"></i>
+                        Como viajero
+                    </span>
+                    <h3 class="ms-fuente-negrita ms-titulo mb-0">Alojamientos que he reservado</h3>
+                </div>
+
+                <a href="{% url 'home' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>
+                    Buscar alojamientos
+                </a>
+            </div>
+
+            {% if mis_viajes %}
+                <div class="row g-4">
+                    {% for r in mis_viajes %}
+                        <div class="col-lg-6">
+                            <div class="ms-tarjeta-viaje-reserva h-100">
+                                <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+                                    <div class="ms-icono-viaje-reserva">
+                                        <i class="fa-solid fa-house-circle-check"></i>
+                                    </div>
+
+                                    <span class="ms-estado-reserva {% if r.estado_reserva == 'confirmada' %} ms-estado-confirmada {% elif r.estado_reserva == 'pendiente' %} ms-estado-pendiente {% elif r.estado_reserva == 'cancelada' %} ms-estado-cancelada {% else %} ms-estado-secundario {% endif %}">
+                                        {{ r.get_estado_reserva_display }}
+                                    </span>
+                                </div>
+
+                                <h4 class="ms-fuente-negrita ms-titulo mb-2">
+                                    {{ r.alojamiento.titulo }}
+                                </h4>
+
+                                <p class="text-muted mb-3">
+                                    <i class="fa-regular fa-calendar-days me-2" style="color: var(--ms-orange);"></i>
+                                    {{ r.fecha_inicio|date:"d M" }} - {{ r.fecha_fin|date:"d M Y" }}
+                                </p>
+
+                                <div class="ms-pie-viaje-reserva">
+                                    <div>
+                                        <span class="ms-total-reserva">{{ r.precio_total }} €</span>
+                                        <small class="text-muted d-block">Total de la reserva</small>
+                                    </div>
+
+                                    <a href="{% url 'detalle_reserva' r.id %}" class="btn ms-btn-azul rounded-pill px-4 fw-bold">
+                                        Ver detalle
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="ms-reserva-vacia text-center">
+                    <div class="ms-icono-xl mx-auto mb-3">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h4 class="ms-fuente-negrita ms-titulo">Aún no has realizado ninguna reserva</h4>
+                    <p class="text-muted mb-4">
+                        Cuando solicites una reserva aparecerá aquí.
+                    </p>
+                    <a href="{% url 'home' %}" class="btn ms-btn-principal rounded-pill px-5 py-3 fw-bold">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>
+                        Explorar alojamientos
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div id="seccion-solicitudes" style="display: none;">
+            <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div>
+                    <span class="ms-etiqueta mb-2">
+                        <i class="fa-solid fa-key"></i>
+                        Como anfitrión
+                    </span>
+                    <h3 class="ms-fuente-negrita ms-titulo mb-0">Viajeros que quieren ir a mis alojamientos</h3>
+                </div>
+
+                <a href="{% url 'reservas_recibidas' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                    <i class="fa-solid fa-table-list me-2"></i>
+                    Vista completa
+                </a>
+            </div>
+
+            <div class="ms-tarjeta overflow-hidden">
+                <div class="ms-cabecera-tarjeta">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="ms-icono-sm">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <div>
+                            <h4 class="ms-fuente-negrita mb-1">Solicitudes recibidas</h4>
+                            <p class="mb-0 opacity-75">Acepta o rechaza las reservas pendientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive bg-white">
+                    <table class="table align-middle mb-0 ms-tabla-reservas">
+                        <thead>
+                            <tr>
+                                <th>Alojamiento / Viajero</th>
+                                <th>Fechas</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for r in mis_solicitudes %}
+                                <tr>
+                                    <td>
+                                        <div class="ms-fuente-negrita ms-titulo">{{ r.alojamiento.titulo }}</div>
+                                        <div class="small text-muted">
+                                            <i class="fa-solid fa-user me-1"></i>
+                                            {{ r.viajero.username }}
+                                        </div>
+                                    </td>
+
+                                    <td class="small text-muted">
+                                        {{ r.fecha_inicio|date:"d/m/Y" }} - {{ r.fecha_fin|date:"d/m/Y" }}
+                                    </td>
+
+                                    <td class="ms-fuente-negrita" style="color: var(--ms-orange-dark);">
+                                        {{ r.precio_total }} €
+                                    </td>
+
+                                    <td>
+                                        <span class="ms-estado-reserva {% if r.estado_reserva == 'confirmada' %} ms-estado-confirmada {% elif r.estado_reserva == 'pendiente' %} ms-estado-pendiente {% elif r.estado_reserva == 'cancelada' %} ms-estado-cancelada {% else %} ms-estado-secundario {% endif %}">
+                                            {{ r.get_estado_reserva_display }}
+                                        </span>
+                                    </td>
+
+                                    <td class="text-center">
+                                        {% if r.estado_reserva == 'pendiente' %}
+                                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                                <a href="{% url 'gestionar_reserva' r.id 'confirmar' %}" class="btn btn-sm btn-success rounded-pill px-3 fw-bold">
+                                                    <i class="fa-solid fa-check me-1"></i>
+                                                    Aceptar
+                                                </a>
+
+                                                <a href="{% url 'gestionar_reserva' r.id 'rechazar' %}" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
+                                                    <i class="fa-solid fa-xmark me-1"></i>
+                                                    Rechazar
+                                                </a>
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted small fw-bold">Gestionada</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <div class="ms-icono-xl mx-auto mb-3">
+                                            <i class="fa-solid fa-inbox"></i>
+                                        </div>
+                                        <h5 class="ms-fuente-negrita ms-titulo">No has recibido solicitudes todavía</h5>
+                                        <p class="text-muted mb-0">
+                                            Cuando un viajero solicite tu alojamiento aparecerá aquí.
+                                        </p>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/reservas.js' %}?v=1"></script>
+{% endblock %}

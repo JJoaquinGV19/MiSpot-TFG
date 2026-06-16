@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Reservar alojamiento | MiSpot{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-11">
+
+                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                    <div>
+                        <span class="ms-etiqueta mb-2">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Solicitud de reserva
+                        </span>
+                        <h1 class="ms-fuente-negrita ms-titulo mb-2">Reservar en {{ alojamiento.titulo }}</h1>
+                        <p class="text-muted mb-0">
+                            Selecciona tus fechas y envía la solicitud al anfitrión.
+                        </p>
+                    </div>
+
+                    <a href="{% url 'detalle_alojamiento' alojamiento.id %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Volver al alojamiento
+                    </a>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="ms-tarjeta overflow-hidden h-100">
+                            <div class="ms-cabecera-tarjeta">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="ms-icono-sm">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="ms-fuente-negrita mb-1">Datos de la reserva</h4>
+                                        <p class="mb-0 opacity-75">Las fechas ocupadas no estarán disponibles.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 p-md-5 bg-white">
+                                <form method="post" class="ms-formulario" novalidate>
+                                    {% csrf_token %}
+
+                                    {% if form.non_field_errors %}
+                                        <div class="alert alert-danger rounded-4">
+                                            {{ form.non_field_errors }}
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">
+                                                <i class="fa-regular fa-calendar-plus me-2" style="color: var(--ms-orange);"></i>
+                                                Fecha de entrada
+                                            </label>
+                                            {{ form.fecha_inicio }}
+                                            {% if form.fecha_inicio.errors %}
+                                                <div class="text-danger small mt-2">{{ form.fecha_inicio.errors|first }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-bold">
+                                                <i class="fa-regular fa-calendar-minus me-2" style="color: var(--ms-blue);"></i>
+                                                Fecha de salida
+                                            </label>
+                                            {{ form.fecha_fin }}
+                                            {% if form.fecha_fin.errors %}
+                                                <div class="text-danger small mt-2">{{ form.fecha_fin.errors|first }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-info-reserva mt-4">
+                                        <div class="d-flex gap-3 align-items-start">
+                                            <div class="ms-icono-info-reserva">
+                                                <i class="fa-solid fa-circle-info"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="ms-fuente-negrita mb-1">Antes de confirmar</h6>
+                                                <p class="text-muted mb-0">
+                                                    Tu solicitud quedará pendiente hasta que el anfitrión la acepte o la rechace.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn ms-btn-principal btn-lg w-100 mt-4 rounded-pill fw-bold py-3">
+                                        <i class="fa-solid fa-paper-plane me-2"></i>
+                                        Confirmar solicitud
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="ms-tarjeta-suave p-4 p-md-5 h-100">
+                            <div class="ms-cabecera-lateral-reserva mb-4">
+                                <div class="ms-icono-lateral-reserva">
+                                    <i class="fa-solid fa-house-circle-check"></i>
+                                </div>
+
+                                <div>
+                                    <span class="ms-etiqueta mb-2">Resumen</span>
+                                    <h3 class="ms-fuente-negrita ms-titulo mb-0">{{ alojamiento.titulo }}</h3>
+                                </div>
+                            </div>
+
+                            <div class="ms-tarjeta-precio-reserva mb-4">
+                                <div>
+                                    <div class="small opacity-75">Precio por noche</div>
+                                    <div class="fs-2 ms-fuente-negrita">{{ alojamiento.precio }} €</div>
+                                </div>
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+
+                            <div class="ms-lista-resumen-reserva">
+                                <div class="ms-fila-resumen-reserva">
+                                    <span>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        Ubicación
+                                    </span>
+                                    <strong>{{ alojamiento.direccion|default:"Dirección no disponible" }}</strong>
+                                </div>
+
+                                <div class="ms-fila-resumen-reserva">
+                                    <span>
+                                        <i class="fa-solid fa-house"></i>
+                                        Tipo
+                                    </span>
+                                    <strong>{{ alojamiento.get_tipo_espacio_display }}</strong>
+                                </div>
+
+                                {% if alojamiento.capacidad %}
+                                    <div class="ms-fila-resumen-reserva">
+                                        <span>
+                                            <i class="fa-solid fa-users"></i>
+                                            Capacidad
+                                        </span>
+                                        <strong>{{ alojamiento.capacidad }} personas</strong>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="ms-fuente-negrita ms-titulo mb-3">
+                                <i class="fa-solid fa-align-left me-2" style="color: var(--ms-orange);"></i>
+                                Detalles del alojamiento
+                            </h5>
+
+                            <p class="text-muted mb-4" style="line-height: 1.75;">
+                                {{ alojamiento.descripcion|truncatechars:240 }}
+                            </p>
+
+                            <h5 class="ms-fuente-negrita ms-titulo mb-3">
+                                <i class="fa-solid fa-bell-concierge me-2" style="color: var(--ms-orange);"></i>
+                                Servicios
+                            </h5>
+
+                            {% if alojamiento.servicios_incluidos.all %}
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for servicio in alojamiento.servicios_incluidos.all %}
+                                        <span class="ms-servicio-reserva">
+                                            <i class="fa-solid {{ servicio.icono }} me-2"></i>
+                                            {{ servicio.nombre }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="text-muted mb-0">Este alojamiento no tiene servicios añadidos todavía.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{{ fechas_ocupadas|json_script:"fechas-ocupadas" }}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+<script src="{% static 'js/reservas.js' %}?v=1"></script>
+{% endblock %}

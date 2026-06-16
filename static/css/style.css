@@ -1,0 +1,2637 @@
+/* =========================================================
+   MiSpot - style.css
+   ========================================================= */
+
+:root {
+    --ms-navy: #173653;
+    --ms-blue: #2f4e78;
+    --ms-blue-2: #244f7e;
+    --ms-orange: #f36f2d;
+    --ms-orange-dark: #d95a2c;
+    --ms-orange-soft: #fff3ea;
+    --ms-teal: #5f9d8e;
+    --ms-teal-dark: #406763;
+    --ms-teal-soft: #edf8f5;
+    --ms-yellow: #f6a83b;
+
+    --ms-ink: #172033;
+    --ms-muted: #64748b;
+    --ms-soft: #f3f7fa;
+    --ms-soft-2: #f8fbfd;
+    --ms-border: #e2e8f0;
+    --ms-white: #ffffff;
+
+    --ms-danger: #dc3545;
+    --ms-success: #198754;
+
+    --ms-radius-sm: 14px;
+    --ms-radius: 22px;
+    --ms-radius-lg: 30px;
+
+    --ms-shadow-sm: 0 10px 25px rgba(23, 32, 51, 0.08);
+    --ms-shadow: 0 18px 45px rgba(23, 32, 51, 0.12);
+    --ms-shadow-lg: 0 28px 70px rgba(23, 32, 51, 0.18);
+
+    --ms-transition: 180ms ease;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--ms-ink);
+    background:
+        radial-gradient(circle at top left, rgba(243, 111, 45, 0.10), transparent 28rem),
+        radial-gradient(circle at top right, rgba(95, 157, 142, 0.14), transparent 30rem),
+        var(--ms-soft);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    text-rendering: geometricPrecision;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--ms-blue-2);
+    text-decoration: none;
+    transition:
+        color var(--ms-transition),
+        opacity var(--ms-transition),
+        transform var(--ms-transition),
+        box-shadow var(--ms-transition),
+        background var(--ms-transition),
+        border-color var(--ms-transition);
+}
+
+a:hover {
+    color: var(--ms-orange);
+}
+
+::selection {
+    color: var(--ms-white);
+    background: var(--ms-orange);
+}
+
+.ms-contenido-principal {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.ms-fuente-negrita {
+    font-weight: 900 !important;
+    letter-spacing: -0.03em;
+}
+
+.ms-titulo {
+    color: var(--ms-ink);
+}
+
+.text-muted {
+    color: var(--ms-muted) !important;
+}
+
+/* =========================================================
+   Navbar
+   ========================================================= */
+
+.ms-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: 82px;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    box-shadow: 0 12px 35px rgba(23, 32, 51, 0.07);
+    backdrop-filter: saturate(160%) blur(16px);
+}
+
+.ms-marca {
+    gap: 0.7rem;
+    color: var(--ms-ink) !important;
+}
+
+.ms-logo-marca {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 14px rgba(23, 32, 51, 0.14));
+}
+
+.ms-texto-marca {
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    background: linear-gradient(
+        135deg,
+        var(--ms-orange),
+        var(--ms-yellow) 44%,
+        var(--ms-blue-2) 45%,
+        var(--ms-navy)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ms-btn-anfitrion-nav,
+.ms-btn-login-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border: 0;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-btn-anfitrion-nav {
+    color: var(--ms-white) !important;
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-orange-dark));
+    padding: 0.7rem 1.1rem;
+}
+
+.ms-btn-login-nav {
+    color: var(--ms-navy) !important;
+    background: var(--ms-white);
+    border: 1px solid var(--ms-border);
+    padding: 0.7rem 1.05rem;
+}
+
+.ms-btn-anfitrion-nav:hover,
+.ms-btn-login-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ms-shadow);
+}
+
+.ms-btn-usuario-nav {
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 2px solid var(--ms-white);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-teal));
+    box-shadow: var(--ms-shadow-sm);
+    overflow: hidden;
+}
+
+.ms-btn-usuario-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ms-shadow);
+}
+
+.ms-sin-flecha::after {
+    display: none !important;
+}
+
+.ms-img-perfil-nav,
+.ms-avatar-usuario-menu {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ms-menu-usuario {
+    width: min(360px, calc(100vw - 2rem));
+    padding: 0.7rem;
+    border: 1px solid var(--ms-border);
+    border-radius: 24px;
+    box-shadow: var(--ms-shadow-lg);
+    overflow: hidden;
+}
+
+.ms-cabecera-usuario-menu {
+    padding: 1rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--ms-soft-2), var(--ms-teal-soft));
+}
+
+.ms-avatar-usuario-menu {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 3px solid var(--ms-white);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-nombre-usuario-menu {
+    color: var(--ms-ink);
+    font-weight: 900;
+    line-height: 1.2;
+}
+
+.ms-email-usuario-menu {
+    color: var(--ms-muted);
+    font-size: 0.86rem;
+    word-break: break-word;
+}
+
+.ms-item-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.82rem 0.9rem;
+    border-radius: 16px;
+    color: var(--ms-ink);
+    font-weight: 750;
+}
+
+.ms-item-menu:hover,
+.ms-item-menu:focus {
+    color: var(--ms-navy);
+    background: var(--ms-orange-soft);
+}
+
+.ms-icono-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    color: var(--ms-orange);
+    background: rgba(243, 111, 45, 0.12);
+}
+
+.ms-item-salir {
+    color: var(--ms-danger) !important;
+}
+
+.ms-item-salir .ms-icono-menu {
+    color: var(--ms-danger);
+    background: rgba(220, 53, 69, 0.11);
+}
+
+/* =========================================================
+   Layout y componentes comunes
+   ========================================================= */
+
+.ms-pagina,
+.ms-pagina-acceso {
+    position: relative;
+    overflow: hidden;
+}
+
+.ms-pagina::before,
+.ms-pagina-acceso::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.55)),
+        radial-gradient(circle at 8% 16%, rgba(243, 111, 45, 0.12), transparent 28rem),
+        radial-gradient(circle at 90% 20%, rgba(47, 78, 120, 0.12), transparent 30rem);
+}
+
+.ms-tarjeta,
+.ms-tarjeta-suave,
+.ms-buscador,
+.ms-tarjeta-alojamiento,
+.ms-tarjeta-favorito,
+.ms-tarjeta-perfil,
+.ms-contenedor-acceso,
+.ms-tarjeta-seccion-anfitrion,
+.ms-tarjeta-lateral-edicion,
+.ms-tarjeta-foto-perfil,
+.ms-fila-conversacion,
+.ms-notificacion-item,
+.ms-tarjeta-resena,
+.ms-tarjeta-viaje-reserva,
+.ms-tarjeta-fecha-reserva,
+.ms-tarjeta-contacto {
+    border: 1px solid rgba(226, 232, 240, 0.92);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-tarjeta,
+.ms-tarjeta-suave,
+.ms-buscador,
+.ms-contenedor-acceso,
+.ms-tarjeta-perfil {
+    border-radius: var(--ms-radius-lg);
+}
+
+.ms-tarjeta,
+.ms-tarjeta-suave,
+.ms-buscador,
+.ms-tarjeta-alojamiento,
+.ms-tarjeta-favorito,
+.ms-tarjeta-alojamiento-perfil,
+.ms-fila-conversacion,
+.ms-notificacion-item,
+.ms-tarjeta-resena,
+.ms-tarjeta-viaje-reserva,
+.ms-tarjeta-fecha-reserva {
+    transition:
+        transform var(--ms-transition),
+        box-shadow var(--ms-transition),
+        border-color var(--ms-transition);
+}
+
+.ms-tarjeta-suave:hover,
+.ms-tarjeta-alojamiento:hover,
+.ms-tarjeta-favorito:hover,
+.ms-tarjeta-alojamiento-perfil:hover,
+.ms-fila-conversacion:hover,
+.ms-notificacion-item:hover,
+.ms-tarjeta-resena:hover,
+.ms-tarjeta-viaje-reserva:hover,
+.ms-tarjeta-fecha-reserva:hover {
+    transform: translateY(-4px);
+    border-color: rgba(243, 111, 45, 0.28);
+    box-shadow: var(--ms-shadow);
+}
+
+.ms-cabecera-tarjeta {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    color: var(--ms-white);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(246, 168, 59, 0.32), transparent 18rem),
+        linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2) 52%, var(--ms-teal));
+}
+
+.ms-etiqueta,
+.ms-hero-etiqueta,
+.ms-etiqueta-seccion,
+.ms-etiqueta-clara {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    padding: 0.48rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ms-etiqueta,
+.ms-hero-etiqueta,
+.ms-etiqueta-seccion {
+    color: var(--ms-orange-dark);
+    background: var(--ms-orange-soft);
+    border: 1px solid rgba(243, 111, 45, 0.24);
+}
+
+.ms-etiqueta i,
+.ms-hero-etiqueta i,
+.ms-etiqueta-seccion i {
+    color: var(--ms-orange);
+}
+
+.ms-etiqueta-clara {
+    color: var(--ms-white);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+}
+
+.ms-icono-sm,
+.ms-icono-xl,
+.ms-icono-input-login,
+.ms-servicio-icono,
+.ms-servicio-icono-box,
+.ms-icono-cabecera-anfitrion,
+.ms-red-social-footer,
+.ms-avatar-conversacion,
+.ms-icono-notificacion,
+.ms-avatar-resena,
+.ms-avatar-anfitrion,
+.ms-avatar-cabecera,
+.ms-avatar-placeholder,
+.ms-placeholder-alojamiento,
+.ms-placeholder-favorito,
+.ms-placeholder-alojamiento-perfil,
+.ms-icono-viaje-reserva,
+.ms-icono-info-reserva,
+.ms-icono-lateral-reserva,
+.ms-icono-fecha-reserva,
+.ms-avatar-contacto,
+.ms-icono-alojamiento-recibida,
+.ms-avatar-viajero-recibida {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ms-icono-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    color: var(--ms-white);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.bg-white .ms-icono-sm,
+.ms-tarjeta-suave .ms-icono-sm,
+.ms-tarjeta-seccion-anfitrion .ms-icono-sm,
+.ms-tarjeta-perfil .ms-icono-sm,
+.ms-tarjeta-foto-perfil .ms-icono-sm,
+.ms-seccion-reserva .ms-icono-sm {
+    color: var(--ms-orange);
+    background: var(--ms-orange-soft);
+    border-color: rgba(243, 111, 45, 0.20);
+}
+
+.ms-icono-xl {
+    width: 76px;
+    height: 76px;
+    border-radius: 26px;
+    color: var(--ms-orange);
+    background:
+        linear-gradient(135deg, rgba(243, 111, 45, 0.16), rgba(95, 157, 142, 0.14));
+    border: 1px solid rgba(243, 111, 45, 0.18);
+    font-size: 1.75rem;
+    box-shadow: 0 14px 35px rgba(23, 32, 51, 0.08);
+}
+
+/* =========================================================
+   Botones y formularios
+   ========================================================= */
+
+.ms-btn-principal,
+.ms-btn-azul,
+.ms-btn-suave,
+.ms-buscador-btn,
+.ms-btn-soporte-footer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 0;
+    font-weight: 850;
+    transition:
+        transform var(--ms-transition),
+        box-shadow var(--ms-transition),
+        background var(--ms-transition),
+        color var(--ms-transition),
+        border-color var(--ms-transition);
+}
+
+.ms-btn-principal,
+.ms-buscador-btn,
+.ms-btn-soporte-footer {
+    color: var(--ms-white) !important;
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-orange-dark));
+    box-shadow: 0 12px 26px rgba(243, 111, 45, 0.26);
+}
+
+.ms-btn-principal:hover,
+.ms-buscador-btn:hover,
+.ms-btn-soporte-footer:hover {
+    color: var(--ms-white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(243, 111, 45, 0.34);
+}
+
+.ms-btn-azul {
+    color: var(--ms-white) !important;
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+    box-shadow: 0 12px 26px rgba(47, 78, 120, 0.24);
+}
+
+.ms-btn-azul:hover {
+    color: var(--ms-white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(47, 78, 120, 0.32);
+}
+
+.ms-btn-suave {
+    color: var(--ms-blue-2) !important;
+    background: linear-gradient(135deg, var(--ms-white), var(--ms-soft-2));
+    border: 1px solid var(--ms-border);
+}
+
+.ms-btn-suave:hover {
+    color: var(--ms-orange-dark) !important;
+    background: var(--ms-orange-soft);
+    border-color: rgba(243, 111, 45, 0.30);
+    transform: translateY(-2px);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-enlace {
+    color: var(--ms-orange-dark);
+    font-weight: 900;
+}
+
+.ms-enlace:hover {
+    color: var(--ms-blue-2);
+}
+
+.ms-formulario .form-label,
+.ms-buscador-label {
+    color: var(--ms-ink);
+    font-size: 0.88rem;
+}
+
+.ms-formulario input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.ms-formulario select,
+.ms-formulario textarea,
+.ms-contenedor-input-login input,
+.ms-buscador-input,
+.form-control,
+.form-select {
+    min-height: 50px;
+    color: var(--ms-ink);
+    background-color: var(--ms-white);
+    border: 1px solid var(--ms-border);
+    border-radius: 16px;
+    box-shadow: none;
+    transition:
+        border-color var(--ms-transition),
+        box-shadow var(--ms-transition),
+        background var(--ms-transition);
+}
+
+.ms-formulario textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.ms-formulario input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.ms-formulario select:focus,
+.ms-formulario textarea:focus,
+.ms-contenedor-input-login input:focus,
+.ms-buscador-input:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: rgba(243, 111, 45, 0.55);
+    box-shadow: 0 0 0 0.24rem rgba(243, 111, 45, 0.13);
+}
+
+.form-text {
+    color: var(--ms-muted);
+}
+
+.alert {
+    border: 0;
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.alert-warning {
+    color: #7a4300;
+    background: #fff7e6;
+}
+
+.alert-danger {
+    color: #842029;
+    background: #fff1f2;
+}
+
+.input-group .form-control,
+.input-group .form-select {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.input-group .btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.form-check-input:checked {
+    background-color: var(--ms-orange);
+    border-color: var(--ms-orange);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.22rem rgba(243, 111, 45, 0.16);
+    border-color: rgba(243, 111, 45, 0.50);
+}
+
+/* =========================================================
+   Home
+   ========================================================= */
+
+.ms-hero {
+    position: relative;
+    padding: clamp(2rem, 5vw, 4rem) 0 2rem;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(243, 111, 45, 0.14), transparent 28rem),
+        radial-gradient(circle at 100% 10%, rgba(95, 157, 142, 0.18), transparent 30rem),
+        linear-gradient(180deg, #ffffff 0%, #f7fbfd 100%);
+}
+
+.ms-hero::after {
+    content: "";
+    position: absolute;
+    right: 7%;
+    bottom: 10%;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: rgba(246, 168, 59, 0.14);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.ms-hero-titulo {
+    max-width: 760px;
+    color: var(--ms-ink);
+    font-size: clamp(2.45rem, 6vw, 5rem);
+    font-weight: 950;
+    line-height: 0.95;
+    letter-spacing: -0.07em;
+}
+
+.ms-hero-texto {
+    max-width: 620px;
+    color: var(--ms-muted);
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+}
+
+.ms-hero .card-img-top {
+    width: min(360px, 100%);
+    display: block;
+    margin-left: auto;
+    border-radius: 34px;
+    filter: drop-shadow(0 30px 45px rgba(23, 32, 51, 0.16));
+}
+
+.ms-buscador {
+    position: relative;
+    z-index: 2;
+    padding: clamp(1.2rem, 3vw, 1.75rem);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+}
+
+.ms-buscador-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.45rem;
+    font-weight: 900;
+}
+
+.ms-buscador-label i {
+    color: var(--ms-orange);
+}
+
+.ms-buscador-input {
+    padding-inline: 1rem;
+}
+
+.ms-buscador-btn {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 16px;
+    font-size: 1.05rem;
+}
+
+.ms-resultados {
+    background: linear-gradient(180deg, rgba(243, 247, 250, 0.75), var(--ms-soft));
+}
+
+.ms-tarjeta-alojamiento,
+.ms-tarjeta-favorito,
+.ms-tarjeta-alojamiento-perfil {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+}
+
+.ms-enlace-alojamiento,
+.ms-enlace-favorito,
+.ms-enlace-alojamiento-perfil {
+    display: block;
+    color: inherit;
+    height: 100%;
+}
+
+.ms-enlace-alojamiento:hover,
+.ms-enlace-favorito:hover,
+.ms-enlace-alojamiento-perfil:hover {
+    color: inherit;
+}
+
+.ms-imagen-alojamiento,
+.ms-media-favorito,
+.ms-media-alojamiento-perfil {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ms-soft-2), var(--ms-teal-soft));
+}
+
+.ms-imagen-alojamiento img,
+.ms-media-favorito img,
+.ms-media-alojamiento-perfil img,
+.ms-galeria-principal img,
+.ms-galeria-lateral img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms ease;
+}
+
+.ms-tarjeta-alojamiento:hover .ms-imagen-alojamiento img,
+.ms-tarjeta-favorito:hover .ms-media-favorito img,
+.ms-tarjeta-alojamiento-perfil:hover .ms-media-alojamiento-perfil img {
+    transform: scale(1.055);
+}
+
+.ms-placeholder-alojamiento,
+.ms-placeholder-favorito,
+.ms-placeholder-alojamiento-perfil {
+    width: 100%;
+    height: 100%;
+    color: rgba(47, 78, 120, 0.56);
+    font-size: 2.25rem;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(243, 111, 45, 0.16), transparent 12rem),
+        linear-gradient(135deg, #edf8f5, #f8fbfd);
+}
+
+.ms-tipo-alojamiento,
+.ms-badge-favorito,
+.ms-badge-alojamiento-perfil {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    color: var(--ms-white);
+    background: rgba(23, 54, 83, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.78rem;
+    font-weight: 900;
+    backdrop-filter: blur(12px);
+}
+
+.ms-cuerpo-alojamiento,
+.ms-cuerpo-favorito,
+.ms-tarjeta-alojamiento-perfil .p-3,
+.ms-tarjeta-alojamiento-perfil .p-4 {
+    padding: 1.2rem;
+}
+
+.ms-titulo-alojamiento,
+.ms-titulo-favorito {
+    min-height: 2.6rem;
+    margin-bottom: 0.55rem;
+    color: var(--ms-ink);
+    font-weight: 900;
+    line-height: 1.18;
+}
+
+.ms-ubicacion-alojamiento,
+.ms-capacidad-alojamiento,
+.ms-ubicacion-favorito,
+.ms-meta-favorito {
+    display: flex;
+    gap: 0.45rem;
+    align-items: flex-start;
+    margin-bottom: 0.55rem;
+    color: var(--ms-muted);
+    font-size: 0.93rem;
+}
+
+.ms-ubicacion-alojamiento i,
+.ms-ubicacion-favorito i {
+    margin-top: 0.16rem;
+    color: var(--ms-orange);
+}
+
+.ms-capacidad-alojamiento i,
+.ms-meta-favorito i {
+    margin-top: 0.16rem;
+    color: var(--ms-teal-dark);
+}
+
+.ms-pie-alojamiento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ms-border);
+}
+
+.ms-pie-alojamiento strong,
+.ms-precio-favorito,
+.ms-precio-alojamiento-perfil {
+    color: var(--ms-orange-dark);
+    font-size: 1.25rem;
+    font-weight: 950;
+}
+
+.ms-pie-alojamiento span,
+.ms-ver-alojamiento,
+.ms-ver-favorito {
+    color: var(--ms-muted);
+    font-size: 0.88rem;
+}
+
+.ms-ver-alojamiento,
+.ms-ver-favorito {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ms-blue-2);
+    font-weight: 900;
+}
+
+/* =========================================================
+   Favoritos
+   ========================================================= */
+
+.ms-btn-favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ms-btn-favorito-alojamiento,
+.ms-btn-favorito-card,
+.ms-favorito-detalle {
+    position: absolute;
+    z-index: 4;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: var(--ms-ink);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--ms-shadow-sm);
+    backdrop-filter: blur(10px);
+}
+
+.ms-btn-favorito-alojamiento,
+.ms-btn-favorito-card {
+    top: 1rem;
+    right: 1rem;
+}
+
+.ms-favorito-detalle {
+    position: static;
+    width: 56px;
+    height: 56px;
+    font-size: 1.15rem;
+}
+
+.ms-btn-favorito-alojamiento:hover,
+.ms-btn-favorito-card:hover,
+.ms-favorito-detalle:hover {
+    transform: translateY(-2px) scale(1.03);
+    color: var(--ms-orange);
+}
+
+.ms-corazon-pop {
+    animation: msCorazonPop 350ms ease;
+}
+
+@keyframes msCorazonPop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.35);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.ms-media-favorito {
+    height: 210px;
+}
+
+.ms-titulo-favorito {
+    font-size: 1.05rem;
+}
+
+.ms-btn-favorito-card {
+    color: var(--ms-danger);
+}
+
+/* =========================================================
+   Estados vacíos
+   ========================================================= */
+
+.ms-vacio,
+.ms-favoritos-vacio,
+.ms-perfil-vacio,
+.ms-notificacion-vacia,
+.ms-conversacion-vacia,
+.ms-chat-vacio,
+.ms-resenas-vacio,
+.ms-sin-fotos,
+.ms-reserva-vacia,
+.ms-reservas-recibidas-vacio {
+    padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+    border: 1px dashed rgba(47, 78, 120, 0.24);
+    border-radius: var(--ms-radius-lg);
+    background: rgba(255, 255, 255, 0.76);
+}
+
+/* =========================================================
+   Login y registro
+   ========================================================= */
+
+.ms-pagina-acceso {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 82px);
+}
+
+.ms-contenedor-acceso {
+    overflow: hidden;
+    box-shadow: var(--ms-shadow-lg);
+}
+
+.ms-marca-acceso {
+    position: relative;
+    background:
+        radial-gradient(circle at 20% 12%, rgba(246, 168, 59, 0.25), transparent 16rem),
+        radial-gradient(circle at 80% 92%, rgba(95, 157, 142, 0.40), transparent 18rem),
+        linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+}
+
+.ms-marca-acceso::after {
+    content: "";
+    position: absolute;
+    right: -4rem;
+    bottom: -4rem;
+    width: 16rem;
+    height: 16rem;
+    border: 2rem solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.ms-logo-acceso {
+    width: 150px;
+    height: auto;
+    padding: 0.55rem;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.14);
+}
+
+.ms-beneficio-linea {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+}
+
+.ms-beneficio-linea i {
+    color: var(--ms-yellow);
+}
+
+.ms-contenedor-input-login {
+    position: relative;
+}
+
+.ms-icono-input-login {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    transform: translateY(-50%);
+    color: var(--ms-orange);
+    pointer-events: none;
+}
+
+.ms-contenedor-input-login input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 3rem;
+}
+
+/* =========================================================
+   Perfil
+   ========================================================= */
+
+.ms-tarjeta-perfil {
+    position: relative;
+    overflow: hidden;
+}
+
+.ms-portada-perfil {
+    height: 120px;
+    margin: -1.5rem -1.5rem 0;
+    border-radius: 0 0 30px 30px;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(246, 168, 59, 0.36), transparent 10rem),
+        linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2), var(--ms-teal));
+}
+
+.ms-contenedor-avatar-perfil {
+    position: relative;
+    z-index: 2;
+    width: 128px;
+    height: 128px;
+    margin: -64px auto 0;
+    padding: 6px;
+    border-radius: 50%;
+    background: var(--ms-white);
+    box-shadow: var(--ms-shadow);
+}
+
+.ms-avatar-perfil,
+.ms-foto-preview,
+.ms-foto-preview-cabecera {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.ms-lista-info-perfil {
+    display: grid;
+    gap: 0.8rem;
+}
+
+.ms-item-info-perfil {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 18px;
+    background: var(--ms-soft-2);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-item-info-perfil span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ms-muted);
+}
+
+.ms-item-info-perfil i {
+    color: var(--ms-orange);
+}
+
+.ms-item-info-perfil strong {
+    text-align: right;
+}
+
+.ms-contador-valoraciones-perfil {
+    display: block;
+    color: var(--ms-muted);
+    font-weight: 600;
+}
+
+.ms-media-alojamiento-perfil {
+    height: 180px;
+}
+
+.ms-estado-alojamiento-perfil {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+    font-size: 0.78rem;
+    font-weight: 900;
+}
+
+.ms-foto-preview-cabecera,
+.ms-avatar-cabecera {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.34);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-avatar-cabecera,
+.ms-avatar-placeholder {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-teal));
+    font-size: 2rem;
+}
+
+.ms-foto-preview,
+.ms-avatar-placeholder {
+    width: 170px;
+    height: 170px;
+    border: 6px solid var(--ms-white);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-tarjeta-foto-perfil {
+    padding: clamp(1.25rem, 3vw, 1.6rem);
+    border-radius: 26px;
+    background: var(--ms-white);
+}
+
+/* =========================================================
+   Detalle alojamiento
+   ========================================================= */
+
+.ms-valoracion-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    color: #7a4300;
+    background: rgba(246, 168, 59, 0.14);
+}
+
+.ms-valoracion-inline i {
+    color: var(--ms-yellow);
+}
+
+.ms-pastilla-precio,
+.ms-pastilla-precio-editar {
+    min-width: 130px;
+    padding: 0.8rem 1.1rem;
+    color: var(--ms-white);
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-pastilla-precio-editar {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.ms-galeria-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 0.5rem;
+    height: clamp(310px, 45vw, 520px);
+    overflow: hidden;
+    border-radius: var(--ms-radius-lg);
+    background: var(--ms-border);
+}
+
+.ms-galeria-grid.ms-galeria-unica {
+    display: block;
+}
+
+.ms-galeria-principal,
+.ms-galeria-lateral {
+    min-width: 0;
+    min-height: 0;
+}
+
+.ms-galeria-lateral {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.ms-servicio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 72px;
+    padding: 1rem;
+    border: 1px solid var(--ms-border);
+    border-radius: 20px;
+    background: var(--ms-soft-2);
+}
+
+.ms-servicio-icono,
+.ms-servicio-icono-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+}
+
+.ms-mapa-real,
+.ms-mapa-registro,
+.ms-mapa-falso {
+    width: 100%;
+    min-height: 360px;
+    overflow: hidden;
+    border: 1px solid var(--ms-border);
+    border-radius: 24px;
+    background: var(--ms-soft-2);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+
+.ms-mapa-falso {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.ms-enlace-anfitrion {
+    display: block;
+    padding: 0.8rem;
+    border-radius: 20px;
+    color: inherit;
+    background: var(--ms-soft-2);
+}
+
+.ms-enlace-anfitrion:hover {
+    color: inherit;
+    background: var(--ms-orange-soft);
+}
+
+.ms-avatar-anfitrion,
+.ms-avatar-resena,
+.ms-avatar-conversacion,
+.ms-icono-notificacion {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-teal));
+    font-weight: 900;
+    overflow: hidden;
+}
+
+.ms-avatar-anfitrion img,
+.ms-avatar-resena img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ms-tarjeta-fija {
+    position: sticky;
+    top: 102px;
+}
+
+.ms-badge-resumen {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.7rem;
+    border-radius: 999px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+    font-size: 0.78rem;
+    font-weight: 900;
+}
+
+.ms-lista-resumen {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.ms-fila-resumen {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--ms-border);
+}
+
+.ms-fila-resumen:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.ms-fila-resumen span {
+    color: var(--ms-muted);
+}
+
+.ms-fila-resumen strong {
+    max-width: 58%;
+    text-align: right;
+    color: var(--ms-ink);
+}
+
+/* =========================================================
+   Formularios de alojamientos
+   ========================================================= */
+
+.ms-icono-cabecera-anfitrion {
+    width: 118px;
+    height: 118px;
+    margin-left: auto;
+    border-radius: 34px;
+    color: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 3.6rem;
+}
+
+.ms-tarjeta-seccion-anfitrion,
+.ms-tarjeta-lateral-edicion {
+    padding: clamp(1.25rem, 3vw, 1.6rem);
+    border-radius: 26px;
+    background: var(--ms-white);
+    border: 1px solid var(--ms-border);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-caja-subida {
+    display: block;
+    padding: 2rem 1.2rem;
+    border: 2px dashed rgba(47, 78, 120, 0.24);
+    border-radius: 26px;
+    background:
+        radial-gradient(circle at top left, rgba(243, 111, 45, 0.11), transparent 14rem),
+        var(--ms-soft-2);
+    cursor: pointer;
+    transition:
+        border-color var(--ms-transition),
+        background var(--ms-transition),
+        transform var(--ms-transition);
+}
+
+.ms-caja-subida:hover {
+    transform: translateY(-2px);
+    border-color: rgba(243, 111, 45, 0.48);
+    background: var(--ms-orange-soft);
+}
+
+.ms-icono-subida {
+    margin-bottom: 0.75rem;
+    color: var(--ms-orange);
+    font-size: 2.25rem;
+}
+
+.ms-img-preview-subida {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--ms-border);
+}
+
+.ms-servicio-card {
+    padding: 1rem;
+    border: 1px solid var(--ms-border);
+    border-radius: 20px;
+    background: var(--ms-soft-2);
+    cursor: pointer;
+    transition:
+        transform var(--ms-transition),
+        box-shadow var(--ms-transition),
+        border-color var(--ms-transition),
+        background var(--ms-transition);
+}
+
+.ms-servicio-card:hover,
+.ms-servicio-card.active,
+.ms-servicio-card.is-selected {
+    transform: translateY(-3px);
+    border-color: rgba(243, 111, 45, 0.42);
+    background: var(--ms-orange-soft);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-servicio-card.active .ms-servicio-icono-box,
+.ms-servicio-card.is-selected .ms-servicio-icono-box {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-orange-dark));
+}
+
+.ms-resumen-servicios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.8rem;
+    border-radius: 18px;
+    background: var(--ms-soft-2);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-chip-servicio {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.65rem;
+    border-radius: 999px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+    font-size: 0.82rem;
+    font-weight: 850;
+}
+
+.ms-nota-mini,
+.ms-tarjeta-publicacion {
+    padding: 1rem;
+    border-radius: 20px;
+    color: var(--ms-muted);
+    background: var(--ms-soft-2);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-caja-servicios {
+    max-height: 260px;
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid var(--ms-border);
+    border-radius: 20px;
+    background: var(--ms-soft-2);
+}
+
+.ms-caja-servicios ul,
+.ms-caja-servicios li {
+    margin-bottom: 0.55rem;
+}
+
+/* =========================================================
+   Conversaciones y chat
+   ========================================================= */
+
+.ms-fila-conversacion {
+    display: block;
+    padding: 1.2rem;
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+    color: inherit;
+    box-shadow: none;
+}
+
+.ms-fila-conversacion:hover {
+    color: inherit;
+    background: var(--ms-orange-soft);
+    transform: none;
+    box-shadow: none;
+}
+
+.ms-avatar-conversacion {
+    border-radius: 50%;
+    font-size: 1.05rem;
+}
+
+.ms-nombre-conversacion {
+    color: var(--ms-ink);
+}
+
+.ms-alojamiento-conversacion {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.55rem;
+    border-radius: 999px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+    font-size: 0.82rem;
+    font-weight: 850;
+}
+
+.ms-vista-previa-conversacion,
+.ms-fecha-conversacion {
+    color: var(--ms-muted);
+}
+
+.ms-caja-chat {
+    height: min(62vh, 560px);
+    min-height: 360px;
+    padding: 1rem;
+    overflow-y: auto;
+    border: 1px solid var(--ms-border);
+    border-radius: 26px;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
+        radial-gradient(circle at 15% 10%, rgba(243, 111, 45, 0.12), transparent 16rem),
+        radial-gradient(circle at 80% 70%, rgba(95, 157, 142, 0.14), transparent 18rem);
+}
+
+.ms-burbuja-mensaje {
+    max-width: min(74%, 620px);
+    padding: 0.95rem 1rem;
+    border-radius: 22px;
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-mensaje-mio {
+    color: var(--ms-white);
+    border-bottom-right-radius: 8px;
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+}
+
+.ms-mensaje-otro {
+    color: var(--ms-ink);
+    border-bottom-left-radius: 8px;
+    background: var(--ms-white);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-texto-mensaje {
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+/* =========================================================
+   Notificaciones
+   ========================================================= */
+
+.ms-lista-notificaciones {
+    display: grid;
+}
+
+.ms-notificacion-item {
+    padding: 1.15rem 1.25rem;
+    border-width: 0 0 1px 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.ms-notificacion-item:hover {
+    transform: none;
+    background: var(--ms-soft-2);
+    box-shadow: none;
+}
+
+.ms-notificacion-no-leida {
+    position: relative;
+    background: linear-gradient(90deg, rgba(243, 111, 45, 0.09), rgba(255, 255, 255, 0.96));
+}
+
+.ms-notificacion-no-leida::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--ms-orange);
+}
+
+.ms-icono-notificacion {
+    color: var(--ms-orange);
+    background: var(--ms-orange-soft);
+    border-radius: 16px;
+}
+
+.ms-notificacion-no-leida .ms-icono-notificacion {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-orange-dark));
+}
+
+/* =========================================================
+   Reservas
+   ========================================================= */
+
+.ms-estado-reserva,
+.ms-estado-reserva-detalle,
+.ms-estado-reserva-recibida {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: fit-content;
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.ms-estado-confirmada {
+    color: #0f5132;
+    background: #d1e7dd;
+    border: 1px solid rgba(25, 135, 84, 0.22);
+}
+
+.ms-estado-pendiente {
+    color: #7a4300;
+    background: #fff3cd;
+    border: 1px solid rgba(246, 168, 59, 0.30);
+}
+
+.ms-estado-cancelada {
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid rgba(220, 53, 69, 0.22);
+}
+
+.ms-estado-secundario {
+    color: var(--ms-muted);
+    background: #eef2f7;
+    border: 1px solid var(--ms-border);
+}
+
+.ms-selector-reserva {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border: 1px solid var(--ms-border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-btn-selector-reserva {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.65rem 1.15rem;
+    border: 0;
+    border-radius: 999px;
+    color: var(--ms-muted);
+    background: transparent;
+    font-weight: 900;
+    transition:
+        background var(--ms-transition),
+        color var(--ms-transition),
+        box-shadow var(--ms-transition),
+        transform var(--ms-transition);
+}
+
+.ms-btn-selector-reserva:hover {
+    color: var(--ms-orange-dark);
+    background: var(--ms-orange-soft);
+}
+
+.ms-btn-selector-reserva.active {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-orange-dark));
+    box-shadow: 0 12px 24px rgba(243, 111, 45, 0.24);
+}
+
+.ms-tarjeta-viaje-reserva {
+    position: relative;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.ms-tarjeta-viaje-reserva::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(95, 157, 142, 0.14);
+    pointer-events: none;
+}
+
+.ms-icono-viaje-reserva {
+    width: 56px;
+    height: 56px;
+    border-radius: 20px;
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+    font-size: 1.25rem;
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-pie-viaje-reserva {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ms-border);
+}
+
+.ms-total-reserva {
+    color: var(--ms-orange-dark);
+    font-size: 1.45rem;
+    font-weight: 950;
+    letter-spacing: -0.03em;
+}
+
+.ms-tabla-reservas,
+.ms-tabla-reservas-recibidas {
+    margin: 0;
+}
+
+.ms-tabla-reservas thead th,
+.ms-tabla-reservas-recibidas thead th {
+    padding: 1rem 1.15rem;
+    color: var(--ms-blue-2);
+    background: var(--ms-soft-2);
+    border-bottom: 1px solid var(--ms-border);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.ms-tabla-reservas tbody td,
+.ms-tabla-reservas-recibidas tbody td {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid var(--ms-border);
+    vertical-align: middle;
+}
+
+.ms-tabla-reservas tbody tr,
+.ms-tabla-reservas-recibidas tbody tr {
+    transition: background var(--ms-transition);
+}
+
+.ms-tabla-reservas tbody tr:hover,
+.ms-tabla-reservas-recibidas tbody tr:hover {
+    background: var(--ms-soft-2);
+}
+
+.ms-tabla-reservas tbody tr:last-child td,
+.ms-tabla-reservas-recibidas tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ms-icono-alojamiento-recibida,
+.ms-avatar-viajero-recibida {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    font-weight: 900;
+}
+
+.ms-icono-alojamiento-recibida {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-orange-dark));
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-avatar-viajero-recibida {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-teal));
+    border-radius: 50%;
+}
+
+.ms-reserva-gestionada {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+
+/* Crear reserva */
+
+.ms-info-reserva {
+    padding: 1.1rem;
+    border: 1px solid rgba(95, 157, 142, 0.25);
+    border-radius: 22px;
+    background:
+        linear-gradient(135deg, rgba(95, 157, 142, 0.12), rgba(255, 255, 255, 0.9));
+}
+
+.ms-icono-info-reserva {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+}
+
+.ms-cabecera-lateral-reserva {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ms-icono-lateral-reserva {
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-teal));
+    font-size: 1.55rem;
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-tarjeta-precio-reserva {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: 24px;
+    color: var(--ms-white);
+    background:
+        radial-gradient(circle at 90% 20%, rgba(246, 168, 59, 0.35), transparent 10rem),
+        linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-tarjeta-precio-reserva i {
+    font-size: 2rem;
+    opacity: 0.75;
+}
+
+.ms-lista-resumen-reserva {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.ms-fila-resumen-reserva {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--ms-border);
+    border-radius: 18px;
+    background: var(--ms-soft-2);
+}
+
+.ms-fila-resumen-reserva span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ms-muted);
+    font-weight: 750;
+}
+
+.ms-fila-resumen-reserva span i {
+    color: var(--ms-orange);
+}
+
+.ms-fila-resumen-reserva strong {
+    max-width: 55%;
+    color: var(--ms-ink);
+    text-align: right;
+}
+
+.ms-servicio-reserva {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    color: var(--ms-teal-dark);
+    background: var(--ms-teal-soft);
+    border: 1px solid rgba(95, 157, 142, 0.20);
+    font-size: 0.85rem;
+    font-weight: 850;
+}
+
+/* Detalle reserva */
+
+.ms-total-cabecera-reserva {
+    min-width: 150px;
+    padding: 1rem 1.2rem;
+    border-radius: 24px;
+    color: var(--ms-white);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    text-align: right;
+}
+
+.ms-tarjeta-fecha-reserva {
+    display: grid;
+    place-items: center;
+    gap: 0.55rem;
+    min-height: 170px;
+    padding: 1.35rem;
+    border-radius: 26px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 20% 10%, rgba(243, 111, 45, 0.10), transparent 10rem),
+        var(--ms-white);
+}
+
+.ms-icono-fecha-reserva {
+    width: 58px;
+    height: 58px;
+    border-radius: 20px;
+    color: var(--ms-orange);
+    background: var(--ms-orange-soft);
+    font-size: 1.35rem;
+}
+
+.ms-tarjeta-fecha-reserva small {
+    color: var(--ms-muted);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ms-tarjeta-fecha-reserva strong {
+    color: var(--ms-ink);
+    font-size: 1.2rem;
+    font-weight: 950;
+}
+
+.ms-seccion-reserva {
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border-top: 1px solid var(--ms-border);
+    background: var(--ms-soft-2);
+}
+
+.ms-seccion-reserva.bg-white {
+    background: var(--ms-white) !important;
+}
+
+.ms-lineas-precio-reserva {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.ms-linea-precio-reserva,
+.ms-precio-total-reserva {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 18px;
+    background: var(--ms-white);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-linea-precio-reserva span {
+    color: var(--ms-muted);
+}
+
+.ms-precio-total-reserva {
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+    border-color: transparent;
+}
+
+.ms-precio-total-reserva span,
+.ms-precio-total-reserva strong {
+    color: var(--ms-white);
+}
+
+.ms-precio-total-reserva strong {
+    font-size: 1.3rem;
+    font-weight: 950;
+}
+
+.ms-tarjeta-contacto {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem;
+    border-radius: 24px;
+    background: var(--ms-white);
+}
+
+.ms-avatar-contacto {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    color: var(--ms-white);
+    background: linear-gradient(135deg, var(--ms-orange), var(--ms-teal));
+    font-size: 1.25rem;
+    font-weight: 950;
+}
+
+.ms-tarjeta-resena {
+    padding: 1.2rem;
+    border-radius: 24px;
+    background: var(--ms-white);
+}
+
+.ms-puntuacion-resena {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.75rem;
+    border-radius: 999px;
+    color: #7a4300;
+    background: rgba(246, 168, 59, 0.18);
+    font-weight: 950;
+}
+
+.ms-puntuacion-resena i,
+.ms-estrellas-valoracion i {
+    color: var(--ms-yellow);
+}
+
+.ms-estrellas-valoracion {
+    color: var(--ms-yellow);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+}
+
+.ms-rating-oculto select,
+.ms-rating-oculto input[type="number"] {
+    display: none !important;
+}
+
+.ms-btn-estrella {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ms-yellow);
+    background: rgba(246, 168, 59, 0.12);
+    font-size: 1.15rem;
+    transition:
+        transform var(--ms-transition),
+        background var(--ms-transition),
+        box-shadow var(--ms-transition);
+}
+
+.ms-btn-estrella:hover,
+.ms-btn-estrella.active {
+    transform: translateY(-2px) scale(1.04);
+    background: rgba(246, 168, 59, 0.22);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+/* =========================================================
+   Popup reseñas alojamiento
+   ========================================================= */
+
+body.ms-popup-abierto {
+    overflow: hidden;
+}
+
+.ms-fondo-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1090;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    opacity: 0;
+    visibility: hidden;
+    background: rgba(23, 32, 51, 0.62);
+    backdrop-filter: blur(8px);
+    transition:
+        opacity var(--ms-transition),
+        visibility var(--ms-transition);
+}
+
+.ms-fondo-popup.esta-abierto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ms-ventana-popup {
+    position: relative;
+    width: min(860px, 100%);
+    max-height: min(840px, calc(100vh - 2rem));
+    overflow: hidden;
+    border-radius: 30px;
+    background: var(--ms-white);
+    box-shadow: var(--ms-shadow-lg);
+    transform: translateY(16px) scale(0.98);
+    transition: transform var(--ms-transition);
+}
+
+.ms-fondo-popup.esta-abierto .ms-ventana-popup {
+    transform: translateY(0) scale(1);
+}
+
+.ms-cerrar-popup {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ms-ink);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--ms-shadow-sm);
+}
+
+.ms-cabecera-popup {
+    padding: 2rem 2rem 1.25rem;
+    border-bottom: 1px solid var(--ms-border);
+    background: linear-gradient(135deg, var(--ms-soft-2), var(--ms-teal-soft));
+}
+
+.ms-cuerpo-popup {
+    max-height: calc(100vh - 250px);
+    overflow: auto;
+    padding: 1.5rem 2rem 2rem;
+}
+
+.ms-lista-resenas {
+    display: grid;
+    gap: 1rem;
+}
+
+.ms-caja-rating-resena {
+    min-width: 110px;
+    text-align: right;
+}
+
+.ms-estrellas-rating {
+    position: relative;
+    display: inline-block;
+    color: #cbd5e1;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+.ms-estrellas-rellenas {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--rating-percent, 0%);
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--ms-yellow);
+}
+
+.ms-numero-rating {
+    margin-top: 0.35rem;
+    color: var(--ms-muted);
+    font-size: 0.86rem;
+    font-weight: 900;
+}
+
+.ms-texto-resena {
+    line-height: 1.8;
+}
+
+/* =========================================================
+   Flatpickr
+   ========================================================= */
+
+.flatpickr-calendar {
+    border: 1px solid var(--ms-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--ms-shadow-lg) !important;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.flatpickr-months {
+    background: linear-gradient(135deg, var(--ms-navy), var(--ms-blue-2));
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year {
+    color: var(--ms-white) !important;
+    fill: var(--ms-white) !important;
+}
+
+.flatpickr-weekday {
+    color: var(--ms-blue-2) !important;
+    font-weight: 900 !important;
+}
+
+.flatpickr-day {
+    border-radius: 12px !important;
+}
+
+.flatpickr-day:hover {
+    background: var(--ms-orange-soft) !important;
+    border-color: var(--ms-orange-soft) !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    color: var(--ms-white) !important;
+    background: var(--ms-orange) !important;
+    border-color: var(--ms-orange) !important;
+}
+
+.flatpickr-day.disabled,
+.flatpickr-day.disabled:hover {
+    color: #cbd5e1 !important;
+    background: #f1f5f9 !important;
+    text-decoration: line-through;
+}
+
+/* =========================================================
+   Mensajes emergentes Django
+   ========================================================= */
+
+#popup-messages {
+    position: fixed;
+    top: 96px;
+    right: 1rem;
+    z-index: 1200;
+    display: grid;
+    gap: 0.75rem;
+    width: min(420px, calc(100vw - 2rem));
+}
+
+.ms-mensaje-popup {
+    position: relative;
+    padding: 1rem 3rem 1rem 1rem;
+    border-radius: 18px;
+    color: var(--ms-ink);
+    background: var(--ms-white);
+    border-left: 5px solid var(--ms-blue-2);
+    box-shadow: var(--ms-shadow);
+    animation: msToastIn 280ms ease;
+}
+
+.ms-mensaje-popup.success {
+    border-left-color: var(--ms-teal);
+}
+
+.ms-mensaje-popup.error,
+.ms-mensaje-popup.danger {
+    border-left-color: var(--ms-danger);
+}
+
+.ms-mensaje-popup.warning {
+    border-left-color: var(--ms-yellow);
+}
+
+.ms-mensaje-popup .ms-cerrar-popup {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.65rem;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    color: var(--ms-muted);
+    background: var(--ms-soft);
+    font-size: 1.15rem;
+    line-height: 1;
+    box-shadow: none;
+}
+
+.ms-mensaje-popup .ms-cerrar-popup:hover {
+    color: var(--ms-ink);
+    background: var(--ms-orange-soft);
+}
+
+@keyframes msToastIn {
+    from {
+        transform: translateX(18px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* =========================================================
+   Footer
+   ========================================================= */
+
+.ms-footer {
+    position: relative;
+    margin-top: auto;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 14% 18%, rgba(243, 111, 45, 0.24), transparent 18rem),
+        radial-gradient(circle at 90% 100%, rgba(95, 157, 142, 0.32), transparent 20rem),
+        linear-gradient(135deg, var(--ms-navy), #10283e);
+}
+
+.ms-logo-footer {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    padding: 0.35rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+}
+
+.ms-red-social-footer {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: var(--ms-white);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ms-red-social-footer:hover {
+    color: var(--ms-white);
+    background: var(--ms-orange);
+    transform: translateY(-2px);
+}
+
+.ms-titulo-footer {
+    color: var(--ms-white);
+    letter-spacing: 0.08em;
+}
+
+.ms-enlaces-footer {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.ms-enlaces-footer a {
+    color: rgba(255, 255, 255, 0.66);
+}
+
+.ms-enlaces-footer a:hover {
+    color: var(--ms-white);
+    padding-left: 0.25rem;
+}
+
+.ms-destacado-footer {
+    color: var(--ms-yellow);
+}
+
+.ms-btn-soporte-footer {
+    padding: 0.75rem 1rem;
+}
+
+.ms-linea-footer {
+    border-color: rgba(255, 255, 255, 0.18);
+    opacity: 1;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+    .ms-navbar {
+        min-height: 72px;
+    }
+
+    .ms-logo-marca {
+        width: 46px;
+        height: 46px;
+    }
+
+    .ms-texto-marca {
+        font-size: 1.35rem;
+    }
+
+    .ms-hero-titulo {
+        font-size: clamp(2.25rem, 10vw, 3.8rem);
+    }
+
+    .ms-galeria-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .ms-galeria-principal {
+        height: 330px;
+    }
+
+    .ms-galeria-lateral {
+        height: 180px;
+    }
+
+    .ms-tarjeta-fija {
+        position: static;
+    }
+
+    .ms-total-cabecera-reserva {
+        text-align: left;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ms-cabecera-tarjeta {
+        padding: 1.25rem;
+    }
+
+    .ms-tarjeta-suave,
+    .ms-buscador,
+    .ms-tarjeta-seccion-anfitrion,
+    .ms-tarjeta-lateral-edicion,
+    .ms-tarjeta-foto-perfil {
+        border-radius: 22px;
+    }
+
+    .ms-imagen-alojamiento,
+    .ms-media-favorito {
+        height: 200px;
+    }
+
+    .ms-galeria-principal {
+        height: 260px;
+    }
+
+    .ms-galeria-lateral {
+        grid-template-columns: 1fr 1fr;
+        height: 150px;
+    }
+
+    .ms-fila-resumen,
+    .ms-fila-resumen-reserva,
+    .ms-linea-precio-reserva,
+    .ms-precio-total-reserva {
+        display: block;
+    }
+
+    .ms-fila-resumen strong,
+    .ms-fila-resumen-reserva strong,
+    .ms-linea-precio-reserva strong,
+    .ms-precio-total-reserva strong {
+        display: block;
+        max-width: none;
+        margin-top: 0.15rem;
+        text-align: left;
+    }
+
+    .ms-burbuja-mensaje {
+        max-width: 88%;
+    }
+
+    .ms-caja-chat {
+        min-height: 320px;
+        height: 58vh;
+        padding: 0.75rem;
+    }
+
+    .ms-cabecera-popup,
+    .ms-cuerpo-popup {
+        padding-inline: 1.25rem;
+    }
+
+    #popup-messages {
+        top: 82px;
+        right: 0.75rem;
+        left: 0.75rem;
+        width: auto;
+    }
+
+    .ms-selector-reserva {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        border-radius: 24px;
+    }
+
+    .ms-btn-selector-reserva {
+        width: 100%;
+    }
+
+    .ms-pie-viaje-reserva {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ms-pie-viaje-reserva .btn {
+        width: 100%;
+    }
+
+    .ms-cabecera-lateral-reserva {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ms-btn-estrella {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ms-hero,
+    .ms-pagina,
+    .ms-pagina-acceso {
+        padding-inline: 0;
+    }
+
+    .ms-hero-titulo {
+        letter-spacing: -0.055em;
+    }
+
+    .ms-buscador,
+    .ms-tarjeta,
+    .ms-tarjeta-suave,
+    .ms-contenedor-acceso,
+    .ms-tarjeta-perfil {
+        border-radius: 20px;
+    }
+
+    .ms-pie-alojamiento,
+    .ms-item-info-perfil {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .ms-item-info-perfil strong {
+        text-align: left;
+    }
+
+    .ms-galeria-lateral {
+        display: none;
+    }
+
+    .ms-galeria-principal {
+        height: 240px;
+    }
+
+    .ms-pastilla-precio {
+        min-width: 116px;
+        padding: 0.7rem 0.9rem;
+    }
+
+    .ms-favorito-detalle {
+        width: 52px;
+        height: 52px;
+    }
+
+    .ms-tabla-reservas,
+    .ms-tabla-reservas-recibidas {
+        min-width: 760px;
+    }
+
+    .ms-tarjeta-fecha-reserva {
+        min-height: 145px;
+    }
+
+    .ms-tarjeta-contacto {
+        align-items: flex-start;
+    }
+}
+
+@media print {
+    .ms-navbar,
+    .ms-footer,
+    .btn,
+    #popup-messages,
+    .modal {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff !important;
+    }
+
+    .ms-tarjeta,
+    .ms-tarjeta-suave,
+    .ms-tarjeta-fecha-reserva,
+    .ms-tarjeta-resena,
+    .ms-tarjeta-contacto {
+        box-shadow: none !important;
+    }
+
+    .ms-pagina {
+        padding: 0 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.ms-preview-imagen-contenedor {
+    position: relative;
+    width: 100%;
+}
+
+.ms-img-preview-subida {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+}
+
+.ms-btn-eliminar-imagen {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 28px;
+    height: 28px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 24px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ms-btn-eliminar-imagen:hover {
+    background-color: rgba(220, 53, 69, 0.95);
+}

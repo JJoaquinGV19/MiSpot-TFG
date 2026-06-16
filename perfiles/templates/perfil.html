@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Perfil | MiSpot{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="ms-tarjeta-perfil ms-tarjeta-suave p-4 text-center">
+
+                    <div class="ms-portada-perfil"></div>
+
+                    <div class="ms-contenedor-avatar-perfil">
+                        {% if usuario.foto_perfil %}
+                            <img src="{{ usuario.foto_perfil.url }}" class="ms-avatar-perfil" alt="Foto de perfil">
+                        {% else %}
+                            <img src="{% static 'img/default-user.png' %}" class="ms-avatar-perfil" alt="Foto de perfil">
+                        {% endif %}
+                    </div>
+
+                    <h2 class="ms-fuente-negrita ms-titulo mt-3 mb-1">
+                        {{ usuario.nombre }} {{ usuario.apellidos }}
+                    </h2>
+
+                    <p class="text-muted mb-4">
+                        @{{ usuario }}
+                    </p>
+
+                    <div class="ms-lista-info-perfil text-start">
+                        <div class="ms-item-info-perfil">
+                            <span>
+                                <i class="fa-solid fa-phone"></i>
+                                Teléfono
+                            </span>
+                            <strong>{{ usuario.telefono|default:"No disponible" }}</strong>
+                        </div>
+
+                        <div class="ms-item-info-perfil">
+                            <span>
+                                <i class="fa-regular fa-calendar"></i>
+                                Miembro desde
+                            </span>
+                            <strong>{{ usuario.fecha_registro|date:"F Y" }}</strong>
+                        </div>
+
+                        <div class="ms-item-info-perfil">
+                            <span>
+                                <i class="fa-solid fa-star"></i>
+                                Valoración media
+                            </span>
+
+                            <strong>
+                                {% if total_valoraciones_alojamientos > 0 %}
+                                    {{ media_alojamientos|floatformat:1 }}/5
+                                    <small class="ms-contador-valoraciones-perfil">
+                                        {{ total_valoraciones_alojamientos }} valoración{% if total_valoraciones_alojamientos != 1 %}es{% endif %}
+                                    </small>
+                                {% else %}
+                                    Sin valoración
+                                {% endif %}
+                            </strong>
+                        </div>
+                    </div>
+
+                    {% if request.user == usuario.user %}
+                        <a href="{% url 'editar_perfil' %}" class="btn ms-btn-principal rounded-pill px-4 py-3 fw-bold w-100 mt-4">
+                            <i class="fa-solid fa-pen-to-square me-2"></i>
+                            Editar perfil
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="ms-tarjeta-suave p-4 p-md-5 mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="ms-icono-sm">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                        <div>
+                            <span class="ms-etiqueta mb-1">Perfil</span>
+                            <h3 class="ms-fuente-negrita ms-titulo mb-0">Sobre mí</h3>
+                        </div>
+                    </div>
+
+                    <p class="text-secondary mb-0" style="line-height: 1.85;">
+                        {% if usuario.biografia %}
+                            {{ usuario.biografia }}
+                        {% else %}
+                            Este usuario aún no ha escrito su biografía.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="ms-tarjeta-suave p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                        <div>
+                            <span class="ms-etiqueta mb-2">
+                                <i class="fa-solid fa-house-circle-check"></i>
+                                Alojamientos
+                            </span>
+                            <h3 class="ms-fuente-negrita ms-titulo mb-0">Alojamientos de {{ usuario.nombre }}</h3>
+                        </div>
+
+                        {% if request.user == usuario.user %}
+                            <a href="{% url 'regalojamiento' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                                <i class="fa-solid fa-plus me-2"></i>
+                                Nuevo alojamiento
+                            </a>
+                        {% endif %}
+                    </div>
+
+                    {% if alojs %}
+                        <div class="row g-4">
+                            {% for alojamiento in alojs %}
+                                <div class="col-md-6">
+                                    <a href="{% url 'detalle_alojamiento' alojamiento.id %}" class="ms-enlace-alojamiento-perfil">
+                                        <div class="ms-tarjeta-alojamiento-perfil h-100">
+
+                                            <div class="ms-media-alojamiento-perfil">
+                                                {% if alojamiento.sus_fotos.first %}
+                                                    <img
+                                                        src="{{ alojamiento.sus_fotos.first.imagen.url }}"
+                                                        alt="{{ alojamiento.titulo }}"
+                                                    >
+                                                {% else %}
+                                                    <div class="ms-placeholder-alojamiento-perfil">
+                                                        <i class="fa-regular fa-image"></i>
+                                                    </div>
+                                                {% endif %}
+
+                                                <span class="ms-badge-alojamiento-perfil">
+                                                    {{ alojamiento.get_tipo_espacio_display }}
+                                                </span>
+                                            </div>
+
+                                            <div class="p-3">
+                                                <h5 class="ms-fuente-negrita ms-titulo mb-2">
+                                                    {{ alojamiento.titulo }}
+                                                </h5>
+
+                                                <p class="text-muted small mb-2">
+                                                    <i class="fa-solid fa-location-dot me-1" style="color: var(--ms-orange);"></i>
+                                                    {{ alojamiento.direccion|default:"Dirección no disponible" }}
+                                                </p>
+
+                                                {% if alojamiento.capacidad %}
+                                                    <p class="text-muted small mb-2">
+                                                        <i class="fa-solid fa-users me-1"></i>
+                                                        Hasta {{ alojamiento.capacidad }} personas
+                                                    </p>
+                                                {% endif %}
+
+                                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                                    <div>
+                                                        <span class="ms-precio-alojamiento-perfil">
+                                                            {{ alojamiento.precio }} €
+                                                        </span>
+                                                        <span class="text-muted small">/ noche</span>
+                                                    </div>
+
+                                                    <span class="ms-estado-alojamiento-perfil">
+                                                        {% if alojamiento.estado_publicacion %}
+                                                            Publicado
+                                                        {% else %}
+                                                            No publicado
+                                                        {% endif %}
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="ms-perfil-vacio text-center">
+                            <div class="ms-icono-xl mx-auto mb-3">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+                            <h4 class="ms-fuente-negrita ms-titulo">Aún no hay alojamientos publicados</h4>
+                            <p class="text-muted mb-0">
+                                Cuando se publiquen alojamientos aparecerán en esta sección.
+                            </p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

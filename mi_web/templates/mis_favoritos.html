@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mis favoritos | MiSpot{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+            <div>
+                <span class="ms-etiqueta mb-2">
+                    <i class="fa-regular fa-heart"></i>
+                    Favoritos
+                </span>
+                <h1 class="ms-fuente-negrita ms-titulo mb-2">Mis alojamientos favoritos</h1>
+                <p class="text-muted mb-0">
+                    Aquí tienes los alojamientos que has guardado.
+                </p>
+            </div>
+
+            <a href="{% url 'home' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                Explorar más
+            </a>
+        </div>
+
+        {% if favoritos %}
+            <div class="row g-4">
+                {% for alojamiento in favoritos %}
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="ms-tarjeta-favorito h-100">
+
+                            <button
+                                class="ms-btn-favorito ms-btn-favorito-card"
+                                data-id="{{ alojamiento.id }}"
+                                type="button"
+                                aria-label="Quitar de favoritos"
+                            >
+                                <i class="fa-solid fa-heart text-danger"></i>
+                            </button>
+
+                            <a href="{% url 'detalle_alojamiento' alojamiento.id %}" class="ms-enlace-favorito">
+                                <div class="ms-media-favorito">
+                                    {% if alojamiento.sus_fotos.first %}
+                                        <img
+                                            src="{{ alojamiento.sus_fotos.first.imagen.url }}"
+                                            alt="{{ alojamiento.titulo }}"
+                                        >
+                                    {% else %}
+                                        <div class="ms-placeholder-favorito">
+                                            <i class="fa-regular fa-image"></i>
+                                        </div>
+                                    {% endif %}
+
+                                    <span class="ms-badge-favorito">
+                                        {{ alojamiento.get_tipo_espacio_display }}
+                                    </span>
+                                </div>
+
+                                <div class="ms-cuerpo-favorito">
+                                    <h5 class="ms-titulo-favorito">
+                                        {{ alojamiento.titulo }}
+                                    </h5>
+
+                                    <p class="ms-ubicacion-favorito">
+                                        <i class="fa-solid fa-location-dot me-1"></i>
+                                        {{ alojamiento.direccion|default:"Sin dirección" }}
+                                    </p>
+
+                                    {% if alojamiento.capacidad %}
+                                        <p class="ms-meta-favorito">
+                                            <i class="fa-solid fa-users me-1"></i>
+                                            Hasta {{ alojamiento.capacidad }} personas
+                                        </p>
+                                    {% endif %}
+
+                                    <div class="d-flex justify-content-between align-items-center mt-3">
+                                        <div>
+                                            <span class="ms-precio-favorito">
+                                                {{ alojamiento.precio }} €
+                                            </span>
+                                            <span class="text-muted small">/ noche</span>
+                                        </div>
+
+                                        <span class="ms-ver-favorito">
+                                            Ver
+                                            <i class="fa-solid fa-arrow-right ms-1"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="ms-favoritos-vacio text-center">
+                <div class="ms-icono-xl mx-auto mb-3">
+                    <i class="fa-regular fa-heart"></i>
+                </div>
+
+                <h4 class="ms-fuente-negrita ms-titulo">No tienes favoritos aún</h4>
+
+                <p class="text-muted mb-4">
+                    Guarda alojamientos para verlos aquí más tarde.
+                </p>
+
+                <a href="{% url 'home' %}" class="btn ms-btn-principal rounded-pill px-5 py-3 fw-bold">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>
+                    Buscar alojamientos
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Log in | MiSpot{% endblock %}
+
+{% block content %}
+<section class="ms-pagina-acceso py-5">
+    <div class="container">
+        <div class="row justify-content-center align-items-stretch g-0 ms-contenedor-acceso">
+
+            <div class="col-lg-5 d-none d-lg-flex ms-marca-acceso">
+                <div class="p-5 text-white d-flex flex-column justify-content-between h-100 position-relative">
+                    <div>
+                        <img src="{% static 'img/logo.png' %}" alt="MiSpot" class="ms-logo-acceso mb-4">
+                        <span class="ms-etiqueta-clara mb-3">Bienvenido de nuevo</span>
+                        <h1 class="display-5 ms-fuente-negrita mb-3">Accede a tu cuenta MiSpot.</h1>
+                        <p class="lead opacity-75 mb-0">
+                            Gestiona reservas, mensajes, favoritos y alojamientos desde una experiencia cuidada.
+                        </p>
+                    </div>
+
+                    <div class="ms-beneficios-acceso mt-5">
+                        <div class="ms-beneficio-linea">
+                            <i class="fa-solid fa-house-circle-check"></i>
+                            <span>Gestiona tus alojamientos</span>
+                        </div>
+                        <div class="ms-beneficio-linea">
+                            <i class="fa-solid fa-bed"></i>
+                            <span>Descubre espacios únicos</span>
+                        </div>
+                        <div class="ms-beneficio-linea">
+                            <i class="fa-solid fa-shield-heart"></i>
+                            <span>Plataforma clara y segura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7 bg-white">
+                <div class="p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <div class="ms-icono-xl mx-auto mb-3">
+                            <i class="fa-solid fa-user-lock"></i>
+                        </div>
+                        <h2 class="ms-fuente-negrita ms-titulo mb-2">Inicia sesión</h2>
+                        <p class="text-muted mb-0">Accede a tu cuenta para continuar en MiSpot.</p>
+                    </div>
+
+                    <form method="post" class="ms-formulario" novalidate>
+                        {% csrf_token %}
+
+                        {% if next %}
+                            <input type="hidden" name="next" value="{{ next }}">
+                        {% endif %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger rounded-4">
+                                {% for error in form.non_field_errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        {% for field in form %}
+                            <div class="mb-4">
+                                <label for="{{ field.id_for_label }}" class="form-label fw-bold">
+                                    {{ field.label }}
+                                </label>
+
+                                <div class="ms-contenedor-input-login">
+                                    <span class="ms-icono-input-login">
+                                        {% if field.name == "username" %}
+                                            <i class="fa-solid fa-user"></i>
+                                        {% elif field.name == "password" %}
+                                            <i class="fa-solid fa-lock"></i>
+                                        {% elif field.name == "email" %}
+                                            <i class="fa-solid fa-envelope"></i>
+                                        {% else %}
+                                            <i class="fa-solid fa-circle-user"></i>
+                                        {% endif %}
+                                    </span>
+                                    
+                                    <input
+                                        type="{{ field.field.widget.input_type }}"
+                                        name="{{ field.name }}"
+                                        id="{{ field.id_for_label }}"
+                                        class="{% if field.errors %}is-invalid{% endif %}"
+                                        placeholder="{% if field.name == 'username' %}Introduce tu usuario{% elif field.name == 'password' %}Introduce tu contraseña{% elif field.name == 'email' %}Introduce tu correo{% else %}Introduce tu {{ field.label|lower }}{% endif %}"
+                                        {% if field.field.required %}required{% endif %}
+                                        {% if field.name != "password" %}value="{{ field.value|default_if_none:'' }}"{% endif %}
+                                    >
+                                </div>
+
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-2">
+                                        {{ field.errors|first }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <button type="submit" class="btn ms-btn-principal w-100 py-3 rounded-pill fw-bold">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                            Entrar en MiSpot
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4 pt-4 border-top">
+                        <p class="text-muted mb-0">
+                            ¿No tienes cuenta?
+                            <a href="{% url 'registro' %}" class="ms-enlace fw-bold">Regístrate</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

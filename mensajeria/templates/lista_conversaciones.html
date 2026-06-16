@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mis conversaciones | MiSpot{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+
+                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                    <div>
+                        <span class="ms-etiqueta mb-2">
+                            <i class="fa-regular fa-comments"></i>
+                            Mensajes
+                        </span>
+                        <h1 class="ms-fuente-negrita ms-titulo mb-2">Mis conversaciones</h1>
+                        <p class="text-muted mb-0">Consulta tus chats con anfitriones y viajeros.</p>
+                    </div>
+
+                    <a href="{% url 'home' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Volver al inicio
+                    </a>
+                </div>
+
+                <div class="ms-tarjeta overflow-hidden">
+                    <div class="ms-cabecera-tarjeta">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ms-icono-sm">
+                                <i class="fa-regular fa-message"></i>
+                            </div>
+                            <div>
+                                <h4 class="ms-fuente-negrita mb-1">Bandeja de conversaciones</h4>
+                                <p class="mb-0 opacity-75">Todos tus mensajes en un único lugar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white">
+                        {% for conversacion in conversaciones %}
+                            {% with ultimo=conversacion.ultimo_mensaje %}
+                                <a href="{% url 'ver_conversacion' conversacion.id %}" class="ms-fila-conversacion">
+                                    <div class="d-flex justify-content-between align-items-start gap-3">
+
+                                        <div class="d-flex gap-3 align-items-start">
+                                            <div class="ms-avatar-conversacion">
+                                                {% if conversacion.usuario1 == request.user %}
+                                                    {{ conversacion.usuario2.username|first|upper }}
+                                                {% else %}
+                                                    {{ conversacion.usuario1.username|first|upper }}
+                                                {% endif %}
+                                            </div>
+
+                                            <div>
+                                                <h5 class="ms-fuente-negrita mb-1 ms-nombre-conversacion">
+                                                    {% if conversacion.usuario1 == request.user %}
+                                                        {{ conversacion.usuario2.username }}
+                                                    {% else %}
+                                                        {{ conversacion.usuario1.username }}
+                                                    {% endif %}
+                                                </h5>
+
+                                                {% if conversacion.alojamiento %}
+                                                    <p class="ms-alojamiento-conversacion mb-2">
+                                                        <i class="fa-solid fa-house-circle-check me-1"></i>
+                                                        {{ conversacion.alojamiento.titulo }}
+                                                    </p>
+                                                {% endif %}
+
+                                                {% if ultimo %}
+                                                    <p class="ms-vista-previa-conversacion mb-0">
+                                                        {{ ultimo.contenido|truncatechars:95 }}
+                                                    </p>
+                                                {% else %}
+                                                    <p class="ms-vista-previa-conversacion mb-0">
+                                                        <em>Todavía no hay mensajes.</em>
+                                                    </p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+
+                                        <div class="text-end ms-fecha-conversacion">
+                                            {% if ultimo %}
+                                                <i class="fa-regular fa-clock me-1"></i>
+                                                {{ ultimo.fecha_hora|date:"d/m/Y H:i" }}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </a>
+                            {% endwith %}
+                        {% empty %}
+                            <div class="ms-conversacion-vacia text-center">
+                                <div class="ms-icono-xl mx-auto mb-3">
+                                    <i class="fa-regular fa-comments"></i>
+                                </div>
+                                <h4 class="ms-fuente-negrita ms-titulo">No tienes conversaciones todavía</h4>
+                                <p class="text-muted mb-0">
+                                    Cuando contactes con un anfitrión o un viajero aparecerá aquí.
+                                </p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

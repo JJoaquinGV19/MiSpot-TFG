@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ alojamiento.titulo }} | MiSpot{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-11">
+
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4 mb-4">
+                    <div>
+                        <span class="ms-etiqueta mb-3">
+                            <i class="fa-solid fa-house-circle-check"></i>
+                            Alojamiento MiSpot
+                        </span>
+
+                        <h1 class="display-5 ms-fuente-negrita ms-titulo mb-3">
+                            {{ alojamiento.titulo }}
+                        </h1>
+
+                        <div class="d-flex flex-wrap align-items-center gap-3 text-muted">
+                            <span>
+                                <i class="fa-solid fa-location-dot me-2 text-danger"></i>
+                                {% if alojamiento.direccion %}
+                                    {{ alojamiento.direccion }}
+                                {% else %}
+                                    Dirección no disponible
+                                {% endif %}
+                            </span>
+
+                            <span>
+                                <i class="fa-solid fa-house me-2" style="color: var(--ms-blue);"></i>
+                                {{ alojamiento.get_tipo_espacio_display }}
+                            </span>
+
+                            {% if alojamiento.capacidad %}
+                                <span>
+                                    <i class="fa-solid fa-users me-2" style="color: var(--ms-teal-dark);"></i>
+                                    Hasta {{ alojamiento.capacidad }} personas
+                                </span>
+                            {% endif %}
+
+                            <span class="ms-valoracion-inline">
+                                {% if total_valoraciones > 0 %}
+                                    <i class="fa-solid fa-star"></i>
+                                    <strong>{{ media_valoraciones|floatformat:1 }}/5</strong>
+                                    <span>
+                                        {{ total_valoraciones }} valoración{% if total_valoraciones != 1 %}es{% endif %}
+                                    </span>
+                                {% else %}
+                                    <i class="fa-regular fa-star"></i>
+                                    <strong>Sin valoraciones</strong>
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        {% if request.user.is_authenticated %}
+                            <button class="ms-btn-favorito ms-favorito-detalle"
+                                    data-id="{{ alojamiento.id }}"
+                                    type="button"
+                                    aria-label="Guardar en favoritos">
+                                <i class="{% if alojamiento in request.user.usuario.favoritos.all %}fa-solid fa-heart text-danger{% else %}fa-regular fa-heart{% endif %}"></i>
+                            </button>
+                        {% endif %}
+
+                        <div class="ms-pastilla-precio">
+                            <div class="fs-4 ms-fuente-negrita">{{ alojamiento.precio }} €</div>
+                            <div class="small opacity-75">por noche</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ms-tarjeta mb-5">
+                    {% with fotos=alojamiento.sus_fotos.all %}
+                        {% if fotos %}
+                            <div class="ms-galeria-grid {% if fotos|length == 1 %}ms-galeria-unica{% endif %}">
+                                <div class="ms-galeria-principal">
+                                    <img src="{{ fotos.0.imagen.url }}" alt="Foto principal de {{ alojamiento.titulo }}">
+                                </div>
+
+                                {% if fotos|length > 1 %}
+                                    <div class="ms-galeria-lateral">
+                                        {% for foto in fotos|slice:"1:5" %}
+                                            <img src="{{ foto.imagen.url }}" alt="Foto de {{ alojamiento.titulo }}">
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="ms-sin-fotos">
+                                <div class="ms-icono-xl mx-auto mb-3">
+                                    <i class="fa-regular fa-image"></i>
+                                </div>
+                                <h4 class="ms-fuente-negrita ms-titulo">Este alojamiento aún no tiene fotos</h4>
+                                <p class="text-muted mb-0">Añade imágenes para que se vea más atractivo.</p>
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+
+                        <div class="ms-tarjeta-suave p-4 p-md-5 mb-4">
+                            <h3 class="ms-fuente-negrita ms-titulo mb-4">
+                                <i class="fa-solid fa-circle-info me-2" style="color: var(--ms-orange);"></i>
+                                Descripción
+                            </h3>
+                            <p class="text-secondary fs-6 mb-0" style="line-height: 1.85;">
+                                {{ alojamiento.descripcion }}
+                            </p>
+                        </div>
+
+                        <div class="ms-tarjeta-suave p-4 p-md-5 mb-4">
+                            <h3 class="ms-fuente-negrita ms-titulo mb-4">
+                                <i class="fa-solid fa-bell-concierge me-2" style="color: var(--ms-orange);"></i>
+                                Servicios incluidos
+                            </h3>
+
+                            {% if alojamiento.servicios_incluidos.all %}
+                                <div class="row g-3">
+                                    {% for servicio in alojamiento.servicios_incluidos.all %}
+                                        <div class="col-md-6">
+                                            <div class="ms-servicio-item">
+                                                <div class="ms-servicio-icono">
+                                                    <i class="fa-solid {{ servicio.icono }}"></i>
+                                                </div>
+                                                <span class="fw-bold">{{ servicio.nombre }}</span>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="text-muted mb-0">Este alojamiento no tiene servicios añadidos todavía.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="ms-tarjeta-suave p-4 p-md-5">
+                            <h3 class="ms-fuente-negrita ms-titulo mb-4">
+                                <i class="fa-solid fa-location-dot me-2" style="color: var(--ms-orange);"></i>
+                                Ubicación
+                            </h3>
+
+                            <div class="mb-3">
+                                {% if alojamiento.direccion %}
+                                    <div class="fw-bold">{{ alojamiento.direccion }}</div>
+                                {% else %}
+                                    <div class="text-muted">Este alojamiento no tiene dirección añadida.</div>
+                                {% endif %}
+                            </div>
+
+                            {% load l10n %}
+
+                            {% if alojamiento.latitud and alojamiento.longitud %}
+                                <div id="mapa-alojamiento"
+                                    class="ms-mapa-real"
+                                    data-lat="{{ alojamiento.latitud|unlocalize }}"
+                                    data-lng="{{ alojamiento.longitud|unlocalize }}"
+                                    data-titulo="{{ alojamiento.titulo|escapejs }}"
+                                    data-direccion="{{ alojamiento.direccion|default:'Dirección no disponible'|escapejs }}">
+                                </div>
+                            {% else %}
+                                <div class="ms-mapa-falso">
+                                    <div>
+                                        <i class="fa-solid fa-map-location-dot fa-2x mb-3" style="color: var(--ms-blue);"></i>
+                                        <p class="mb-0 text-muted">Este alojamiento todavía no tiene coordenadas añadidas.</p>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="ms-tarjeta-suave p-4 mb-4">
+                            <h4 class="ms-fuente-negrita ms-titulo mb-4">Anfitrión</h4>
+
+                            <a href="{% url 'perfil' alojamiento.propietario %}" class="ms-enlace-anfitrion">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="ms-avatar-anfitrion">
+                                        {% if alojamiento.propietario.usuario.foto_perfil %}
+                                            <img src="{{ alojamiento.propietario.usuario.foto_perfil.url }}" alt="Foto del anfitrión">
+                                        {% else %}
+                                            <i class="fa-solid fa-user"></i>
+                                        {% endif %}
+                                    </div>
+
+                                    <div>
+                                        <div class="ms-fuente-negrita">
+                                            {{ alojamiento.propietario.usuario.nombre }} {{ alojamiento.propietario.usuario.apellidos }}
+                                        </div>
+                                        <div class="text-muted small">Propietario del alojamiento</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="ms-tarjeta-suave p-4 ms-tarjeta-fija">
+                            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                                <div>
+                                    <div class="fs-3 ms-fuente-negrita" style="color: var(--ms-orange);">
+                                        {{ alojamiento.precio }} €
+                                    </div>
+                                    <div class="small text-muted">por noche</div>
+                                </div>
+
+                                <span class="ms-badge-resumen">
+                                    {{ alojamiento.get_tipo_espacio_display }}
+                                </span>
+                            </div>
+
+                            <hr>
+
+                            <div class="ms-lista-resumen">
+                                <div class="ms-fila-resumen">
+                                    <span>Dirección</span>
+                                    <strong>
+                                        {% if alojamiento.direccion %}
+                                            {{ alojamiento.direccion }}
+                                        {% else %}
+                                            No disponible
+                                        {% endif %}
+                                    </strong>
+                                </div>
+
+                                {% if alojamiento.capacidad %}
+                                    <div class="ms-fila-resumen">
+                                        <span>Capacidad</span>
+                                        <strong>{{ alojamiento.capacidad }} personas</strong>
+                                    </div>
+                                {% endif %}
+
+                                <div class="ms-fila-resumen">
+                                    <span>Estado</span>
+                                    <strong>
+                                        {% if alojamiento.estado_publicacion %}
+                                            Activo
+                                        {% else %}
+                                            Inactivo
+                                        {% endif %}
+                                    </strong>
+                                </div>
+
+                                <div class="ms-fila-resumen">
+                                    <span>Creado</span>
+                                    <strong>{{ alojamiento.fecha_creacion|date:"d/m/Y" }}</strong>
+                                </div>
+
+                                <div class="ms-fila-resumen">
+                                    <span>Reseñas</span>
+                                    <strong>{{ total_valoraciones }}</strong>
+                                </div>
+
+                                <div class="ms-fila-resumen">
+                                    <span>Media</span>
+                                    <strong>
+                                        {% if total_valoraciones > 0 %}
+                                            {{ media_valoraciones|floatformat:1 }}/5
+                                        {% else %}
+                                            Sin media
+                                        {% endif %}
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="button"
+                                        class="btn ms-btn-suave rounded-pill fw-bold py-3"
+                                        data-ms-popup-abrir="popup-valoraciones">
+                                    <i class="fa-solid fa-star me-2"></i>
+                                    Ver reseñas
+                                </button>
+
+                                {% if request.user != alojamiento.propietario %}
+                                    <a href="{% url 'crear_reserva' alojamiento.id %}" class="btn ms-btn-principal btn-lg rounded-pill fw-bold">
+                                        <i class="fa-solid fa-calendar-check me-2"></i>
+                                        Reservar ahora
+                                    </a>
+                                {% endif %}
+
+                                {% if request.user == alojamiento.propietario %}
+                                    <a href="{% url 'editar_alojamiento' alojamiento.id %}" class="btn ms-btn-azul rounded-pill fw-bold py-3">
+                                        <i class="fa-solid fa-pen-to-square me-2"></i>
+                                        Editar alojamiento
+                                    </a>
+                                {% endif %}
+
+                                {% if request.user.is_authenticated and request.user != alojamiento.propietario %}
+                                    <a href="{% url 'iniciar_conversacion' alojamiento.id %}" class="btn ms-btn-suave rounded-pill fw-bold py-3">
+                                        <i class="fa-regular fa-message me-2"></i>
+                                        Contactar con el anfitrión
+                                    </a>
+                                {% endif %}
+
+                                {% if request.user == alojamiento.propietario %}
+                                    <form method="POST" 
+                                        id="formEliminar-{{ alojamiento.id }}"
+                                        action="{% url 'eliminar_alojamiento' alojamiento.id %}">
+                                        {% csrf_token %}
+                                        
+                                        <button type="button" 
+                                                class="btn btn-danger rounded-pill fw-bold py-3 w-100"
+                                                onclick="confirmarEliminacion('{{ alojamiento.id }}')">
+                                            <i class="fa-solid fa-trash me-2"></i>
+                                            Eliminar alojamiento
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/" class="btn ms-btn-suave rounded-pill px-4 py-2">
+                        <i class="fa-solid fa-arrow-left me-2"></i>
+                        Volver
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="ms-fondo-popup" id="popup-valoraciones" aria-hidden="true">
+    <div class="ms-ventana-popup" role="dialog" aria-modal="true" aria-labelledby="popup-valoraciones-title">
+        <button class="ms-cerrar-popup"
+                type="button"
+                data-ms-popup-cerrar
+                aria-label="Cerrar reseñas">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="ms-cabecera-popup">
+            <span class="ms-etiqueta mb-3">
+                <i class="fa-solid fa-star"></i>
+                Opiniones de huéspedes
+            </span>
+
+            <h2 id="popup-valoraciones-title" class="ms-fuente-negrita ms-titulo mb-2">
+                Reseñas de {{ alojamiento.titulo }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Consulta las experiencias de otros usuarios en este alojamiento.
+            </p>
+        </div>
+
+        <div class="ms-cuerpo-popup">
+            {% if valoraciones %}
+                <div class="ms-lista-resenas">
+                    {% for valoracion in valoraciones %}
+                        <article class="ms-tarjeta-resena">
+                            <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="ms-avatar-resena">
+                                        {% if valoracion.usuario.usuario.foto_perfil %}
+                                            <img src="{{ valoracion.usuario.usuario.foto_perfil.url }}" alt="Foto del usuario">
+                                        {% else %}
+                                            <i class="fa-solid fa-user"></i>
+                                        {% endif %}
+                                    </div>
+
+                                    <div>
+                                        <div class="ms-fuente-negrita">
+                                            {% if valoracion.usuario.usuario.nombre %}
+                                                {{ valoracion.usuario.usuario.nombre }} {{ valoracion.usuario.usuario.apellidos }}
+                                            {% elif valoracion.usuario.get_full_name %}
+                                                {{ valoracion.usuario.get_full_name }}
+                                            {% else %}
+                                                {{ valoracion.usuario.username }}
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="text-muted small">
+                                            {{ valoracion.fecha_valoracion|date:"d/m/Y" }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ms-caja-rating-resena">
+                                    <div class="ms-estrellas-rating"
+                                         data-rating="{{ valoracion.puntuacion|floatformat:'1' }}"
+                                         aria-label="{{ valoracion.puntuacion|floatformat:'1' }} de 5 estrellas">
+                                        <span class="ms-estrellas-vacias">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </span>
+
+                                        <span class="ms-estrellas-rellenas">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                        </span>
+                                    </div>
+
+                                    <div class="ms-numero-rating">
+                                        {{ valoracion.puntuacion|floatformat:'1' }}/5
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% if valoracion.comentario %}
+                                <p class="text-secondary mb-0 ms-texto-resena">
+                                    {{ valoracion.comentario }}
+                                </p>
+                            {% else %}
+                                <p class="text-muted mb-0 fst-italic">
+                                    Esta reseña no tiene comentario.
+                                </p>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="ms-resenas-vacio">
+                    <div class="ms-icono-xl mx-auto mb-3">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <h4 class="ms-fuente-negrita ms-titulo">Todavía no hay reseñas</h4>
+                    <p class="text-muted mb-0">
+                        Cuando los huéspedes valoren este alojamiento, sus opiniones aparecerán aquí.
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/detalle_alojamiento.js' %}"></script>
+{% endblock %}

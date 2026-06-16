@@ -1,0 +1,217 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg ms-navbar">
+    <div class="container">
+        <a class="navbar-brand ms-marca d-flex align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'img/logo_cabecera.png' %}" alt="MiSpot" class="ms-logo-marca">
+            <span class="ms-texto-marca">MiSpot</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+
+            {% if user.is_authenticated and not user.is_superuser %}
+
+                <a href="{% url 'regalojamiento' %}" class="btn ms-btn-anfitrion-nav d-none d-md-inline-flex">
+                    <i class="fa-solid fa-house-circle-check me-2"></i>
+                    Sé anfitrión
+                </a>
+
+                <div class="dropdown">
+                    <button
+                        class="ms-btn-usuario-nav dropdown-toggle ms-sin-flecha"
+                        type="button"
+                        id="userDropdown"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        {% if user.usuario.foto_perfil %}
+                            <img
+                                src="{{ user.usuario.foto_perfil.url }}"
+                                class="ms-img-perfil-nav"
+                                alt="Foto de perfil"
+                            >
+                        {% else %}
+                            <img
+                                src="{% static 'img/default-user.png' %}"
+                                class="ms-img-perfil-nav"
+                                alt="Foto de perfil"
+                            >
+                        {% endif %}
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end ms-menu-usuario" aria-labelledby="userDropdown">
+
+                        <li class="ms-cabecera-usuario-menu">
+                            <div class="d-flex align-items-center">
+                                {% if user.usuario.foto_perfil %}
+                                    <img
+                                        src="{{ user.usuario.foto_perfil.url }}"
+                                        class="ms-avatar-usuario-menu"
+                                        alt="Foto de perfil"
+                                    >
+                                {% else %}
+                                    <img
+                                        src="{% static 'img/default-user.png' %}"
+                                        class="ms-avatar-usuario-menu"
+                                        alt="Foto de perfil"
+                                    >
+                                {% endif %}
+
+                                <div class="ms-3">
+                                    <div class="ms-nombre-usuario-menu">
+                                        {{ user.usuario.getfullname }}
+                                    </div>
+                                    <div class="ms-email-usuario-menu">
+                                        {{ user.email }}
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item ms-item-menu" href="{% url 'perfil' user.usuario %}">
+                                <span class="ms-icono-menu">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                Mi perfil
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item ms-item-menu" href="{% url 'mis_reservas' %}">
+                                <span class="ms-icono-menu">
+                                    <i class="fa-regular fa-calendar-check"></i>
+                                </span>
+                                Reservas
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item ms-item-menu" href="{% url 'lista_conversaciones' %}">
+                                <span class="ms-icono-menu">
+                                    <i class="fa-regular fa-message"></i>
+                                </span>
+                                Mensajes
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item ms-item-menu" href="{% url 'notificaciones' %}">
+                                <span class="ms-icono-menu">
+                                    <i class="fa-regular fa-bell"></i>
+                                </span>
+                                Mis notificaciones
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item ms-item-menu" href="{% url 'mis_favoritos' %}">
+                                <span class="ms-icono-menu">
+                                    <i class="fa-regular fa-heart"></i>
+                                </span>
+                                Mis favoritos
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" class="m-0">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item ms-item-menu ms-item-salir">
+                                    <span class="ms-icono-menu">
+                                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                    </span>
+                                    Log out
+                                </button>
+                            </form>
+                        </li>
+
+                    </ul>
+                </div>
+
+            {% elif user.is_superuser %}
+
+                <div class="dropdown">
+                    <button
+                        class="ms-btn-usuario-nav dropdown-toggle ms-sin-flecha"
+                        type="button"
+                        id="adminDropdown"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                    >
+                        <img
+                            src="{% static 'img/default-user.png' %}"
+                            class="ms-img-perfil-nav"
+                            alt="Admin"
+                        >
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end ms-menu-usuario" aria-labelledby="adminDropdown">
+
+                        <li class="ms-cabecera-usuario-menu">
+                            <div class="d-flex align-items-center">
+                                <img
+                                    src="{% static 'img/default-user.png' %}"
+                                    class="ms-avatar-usuario-menu"
+                                    alt="Admin"
+                                >
+
+                                <div class="ms-3">
+                                    <div class="ms-nombre-usuario-menu">
+                                        Admin
+                                    </div>
+                                    <div class="ms-email-usuario-menu">
+                                        Panel de administración
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item ms-item-menu" href="{% url 'home' %}">
+                                <span class="ms-icono-menu">
+                                    <i class="fa-solid fa-house"></i>
+                                </span>
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" class="m-0">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item ms-item-menu ms-item-salir">
+                                    <span class="ms-icono-menu">
+                                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                    </span>
+                                    Log out
+                                </button>
+                            </form>
+                        </li>
+
+                    </ul>
+                </div>
+
+            {% else %}
+
+                <a href="{% url 'regalojamiento' %}" class="btn ms-btn-anfitrion-nav d-none d-sm-inline-flex">
+                    <i class="fa-solid fa-house-circle-check me-2"></i>
+                    Sé anfitrión
+                </a>
+
+                <a href="{% url 'login' %}" class="btn ms-btn-login-nav">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>
+                    Log in
+                </a>
+
+            {% endif %}
+
+        </div>
+    </div>
+</nav>

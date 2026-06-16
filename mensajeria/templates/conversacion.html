@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Conversación | MiSpot{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+
+                <div class="ms-tarjeta overflow-hidden">
+                    <div class="ms-cabecera-tarjeta">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="ms-icono-sm">
+                                    <i class="fa-regular fa-message"></i>
+                                </div>
+                                <div>
+                                    <span class="ms-etiqueta-clara mb-2">Mensajes</span>
+                                    <h1 class="h3 ms-fuente-negrita mb-1">Chat con {{ otro_usuario.username }}</h1>
+                                    {% if conversacion.alojamiento %}
+                                        <p class="mb-0 opacity-75">
+                                            Sobre: {{ conversacion.alojamiento.titulo }}
+                                        </p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <a href="{% url 'lista_conversaciones' %}" class="btn btn-light rounded-pill px-4 fw-bold">
+                                <i class="fa-solid fa-arrow-left me-2"></i>
+                                Volver
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 p-md-5">
+                        <div class="ms-caja-chat mb-4" id="chat-box">
+                            {% for mensaje in mensajes %}
+                                <div class="d-flex mb-3 {% if mensaje.emisor == request.user %}justify-content-end{% else %}justify-content-start{% endif %}">
+                                    <div class="ms-burbuja-mensaje {% if mensaje.emisor == request.user %}ms-mensaje-mio{% else %}ms-mensaje-otro{% endif %}">
+                                        <div class="small fw-bold mb-1">
+                                            {{ mensaje.emisor.username }}
+                                        </div>
+                                        <div class="ms-texto-mensaje">
+                                            {{ mensaje.contenido }}
+                                        </div>
+                                        <div class="small mt-2 opacity-75 text-end">
+                                            {{ mensaje.fecha_hora|date:"d/m/Y H:i" }}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% empty %}
+                                <div class="ms-chat-vacio text-center">
+                                    <div class="ms-icono-xl mx-auto mb-3">
+                                        <i class="fa-regular fa-comments"></i>
+                                    </div>
+                                    <h4 class="ms-fuente-negrita ms-titulo">Todavía no hay mensajes</h4>
+                                    <p class="text-muted mb-0">Escribe el primer mensaje para iniciar la conversación.</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <form method="post" class="ms-formulario">
+                            {% csrf_token %}
+                            <div class="row g-3 align-items-end">
+                                <div class="col-lg-10">
+                                    <label class="form-label fw-bold">Escribe tu mensaje</label>
+                                    {{ form.contenido }}
+                                    {% if form.contenido.errors %}
+                                        <div class="text-danger small mt-2">{{ form.contenido.errors|first }}</div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-lg-2 d-grid">
+                                    <button type="submit" class="btn ms-btn-principal rounded-pill py-3 fw-bold">
+                                        <i class="fa-solid fa-paper-plane me-2"></i>
+                                        Enviar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script src="{% static 'js/conversacion.js' %}"></script>
+{% endblock %}
+
+{% endblock %}

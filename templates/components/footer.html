@@ -1,0 +1,101 @@
+{% load static %}
+
+<footer class="ms-footer text-white">
+    <div class="container py-5">
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="{% static 'img/logo.png' %}" alt="MiSpot" class="ms-logo-footer">
+                    <div>
+                        <h4 class="ms-fuente-negrita mb-0">MiSpot</h4>
+                        <div class="small text-white-50">Alojamientos con estilo</div>
+                    </div>
+                </div>
+
+                <p class="text-white-50 mb-4">
+                    Encuentra alojamientos únicos, reserva de forma sencilla y conecta directamente con anfitriones.
+                </p>
+
+                <div class="d-flex gap-3">
+                    <a href="#" class="ms-red-social-footer" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="ms-red-social-footer" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="#" class="ms-red-social-footer" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="ms-fuente-negrita text-uppercase mb-3 ms-titulo-footer">Navegación</h6>
+                <ul class="list-unstyled ms-enlaces-footer">
+                    <li>
+                        <a href="{% url 'home' %}">Inicio</a>
+                    </li>
+                    <li>
+                        <a href="{% url 'regalojamiento' %}">Sé anfitrión</a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                        <li>
+                            <a href="{% url 'mis_reservas' %}">Mis reservas</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'lista_conversaciones' %}">Mensajes</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="ms-fuente-negrita text-uppercase mb-3 ms-titulo-footer">Ayuda</h6>
+                <ul class="list-unstyled ms-enlaces-footer">
+                    <li>
+                        <a href="{% url 'atencion_cliente' %}">Atención al cliente</a>
+                    </li>
+                    <li>
+                        <a href="#">Preguntas frecuentes</a>
+                    </li>
+                    <li>
+                        <a href="#">Seguridad</a>
+                    </li>
+                    <li>
+                        <a href="#">Condiciones de uso</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="ms-fuente-negrita text-uppercase mb-3 ms-titulo-footer">Contacto</h6>
+
+                <p class="text-white-50 mb-2">
+                    <i class="fa-solid fa-envelope me-2 ms-destacado-footer"></i>
+                    soporte@mispot.com
+                </p>
+
+                <p class="text-white-50 mb-3">
+                    <i class="fa-solid fa-location-dot me-2 ms-destacado-footer"></i>
+                    España
+                </p>
+
+                <a href="{% url 'atencion_cliente' %}" class="btn ms-btn-soporte-footer rounded-pill mt-2">
+                    <i class="fa-solid fa-headset me-2"></i>
+                    Contactar soporte
+                </a>
+            </div>
+
+        </div>
+
+        <hr class="ms-linea-footer my-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <p class="mb-0 text-white-50 small">
+                &copy; 2026 MiSpot. Todos los derechos reservados.
+            </p>
+        </div>
+    </div>
+</footer>

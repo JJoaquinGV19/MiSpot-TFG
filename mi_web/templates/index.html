@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Inicio | MiSpot{% endblock %}
+
+{% block content %}
+
+<section class="ms-hero">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+                <span class="ms-hero-etiqueta mb-3">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Alojamientos únicos
+                </span>
+
+                <h1 class="ms-hero-titulo mb-3">
+                    Encuentra tu próximo alojamiento con MiSpot.
+                </h1>
+
+                <p class="ms-hero-texto mb-4">
+                    Busca espacios cómodos, guarda tus favoritos y reserva de forma sencilla.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-block">
+                    <img src="{% static 'img/portada.png' %}" alt="MiSpot" class="card-img-top">
+            </div>
+
+        </div>
+
+        <div class="ms-buscador mt-5">
+            {% if error_busqueda %}
+                <div class="alert alert-warning rounded-4 mb-4">
+                    {{ error_busqueda }}
+                </div>
+            {% endif %}
+
+            <form method="get" action="{% url 'home' %}">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label ms-buscador-label">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Destino
+                        </label>
+                        <input
+                            type="text"
+                            name="destino"
+                            class="form-control ms-buscador-input"
+                            placeholder="Sevilla, Madrid..."
+                            value="{{ destino|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label ms-buscador-label">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            Entrada
+                        </label>
+                        <input
+                            type="date"
+                            name="fecha_entrada"
+                            class="form-control ms-buscador-input"
+                            value="{{ fecha_entrada|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label ms-buscador-label">
+                            <i class="fa-regular fa-calendar-days"></i>
+                            Salida
+                        </label>
+                        <input
+                            type="date"
+                            name="fecha_salida"
+                            class="form-control ms-buscador-input"
+                            value="{{ fecha_salida|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label ms-buscador-label">
+                            <i class="fa-solid fa-house"></i>
+                            Tipo
+                        </label>
+                        <select name="tipo_espacio" class="form-select ms-buscador-input">
+                            <option value="">Cualquiera</option>
+                            {% for valor, texto in tipos_espacio %}
+                                <option value="{{ valor }}" {% if tipo_espacio_seleccionado == valor %}selected{% endif %}>
+                                    {{ texto }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+                        <label class="form-label ms-buscador-label">
+                            <i class="fa-solid fa-users"></i>
+                            Personas
+                        </label>
+                        <input
+                            type="number"
+                            name="personas"
+                            class="form-control ms-buscador-input"
+                            min="1"
+                            placeholder="1"
+                            value="{{ personas|default:'' }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-1 col-md-6">
+                        <button type="submit" class="btn ms-buscador-btn w-100">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="ms-resultados py-5" id="alojamientos">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+            <div>
+                <span class="ms-etiqueta-seccion mb-2">
+                    <i class="fa-solid fa-house"></i>
+                    Explora
+                </span>
+
+                <h2 class="ms-fuente-negrita ms-titulo mb-1">
+                    Alojamientos disponibles
+                </h2>
+
+                <p class="text-muted mb-0">
+                    {% if alojamientos %}
+                        {{ alojamientos|length }} alojamiento/s encontrados
+                    {% else %}
+                        No se encontraron alojamientos con esos filtros
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if request.GET %}
+                <a href="{% url 'home' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                    <i class="fa-solid fa-xmark me-1"></i>
+                    Limpiar filtros
+                </a>
+            {% endif %}
+        </div>
+
+        {% if alojamientos %}
+            <div class="row g-4">
+                {% for alojamiento in alojamientos %}
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="ms-tarjeta-alojamiento h-100">
+
+                            {% if request.user.is_authenticated %}
+                                <button
+                                    class="btn-favorito ms-btn-favorito-alojamiento"
+                                    data-id="{{ alojamiento.id }}"
+                                    type="button"
+                                    aria-label="Guardar favorito"
+                                >
+                                    <i class="{% if alojamiento in request.user.usuario.favoritos.all %}fa-solid fa-heart text-danger{% else %}fa-regular fa-heart{% endif %}"></i>
+                                </button>
+                            {% endif %}
+
+                            <a href="{% url 'detalle_alojamiento' alojamiento.id %}" class="ms-enlace-alojamiento">
+
+                                <div class="ms-imagen-alojamiento">
+                                    {% if alojamiento.sus_fotos.first %}
+                                        <img
+                                            src="{{ alojamiento.sus_fotos.first.imagen.url }}"
+                                            alt="{{ alojamiento.titulo }}"
+                                        >
+                                    {% else %}
+                                        <div class="ms-placeholder-alojamiento">
+                                            <i class="fa-regular fa-image"></i>
+                                        </div>
+                                    {% endif %}
+
+                                    <span class="ms-tipo-alojamiento">
+                                        {{ alojamiento.get_tipo_espacio_display }}
+                                    </span>
+                                </div>
+
+                                <div class="ms-cuerpo-alojamiento">
+                                    <h5 class="ms-titulo-alojamiento">
+                                        {{ alojamiento.titulo }}
+                                    </h5>
+
+                                    <p class="ms-ubicacion-alojamiento">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        {% if alojamiento.direccion %}
+                                            {{ alojamiento.direccion|truncatechars:40 }}
+                                        {% else %}
+                                            Dirección no disponible
+                                        {% endif %}
+                                    </p>
+
+                                    {% if alojamiento.capacidad %}
+                                        <p class="ms-capacidad-alojamiento">
+                                            <i class="fa-solid fa-users"></i>
+                                            Hasta {{ alojamiento.capacidad }} personas
+                                        </p>
+                                    {% endif %}
+
+                                    <div class="ms-pie-alojamiento">
+                                        <div>
+                                            <strong>{{ alojamiento.precio }} €</strong>
+                                            <span>/ noche</span>
+                                        </div>
+
+                                        <span class="ms-ver-alojamiento">
+                                            Ver
+                                            <i class="fa-solid fa-arrow-right ms-1"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="ms-vacio text-center">
+                <div class="ms-icono-xl mx-auto mb-3">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <h4 class="ms-fuente-negrita ms-titulo">
+                    No hay alojamientos disponibles
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Prueba cambiando el destino, las fechas o el tipo de espacio.
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

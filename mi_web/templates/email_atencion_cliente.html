@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta recibida | MiSpot</title>
+</head>
+
+<body style="margin:0; padding:0; background:#f3f7fa; font-family:Arial, Helvetica, sans-serif; color:#172033;">
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f3f7fa; padding:28px 12px;">
+        <tr>
+            <td align="center">
+
+                <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="max-width:640px; background:#ffffff; border-radius:24px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 18px 45px rgba(23,32,51,0.10);">
+                    
+                    <tr>
+                        <td style="padding:28px 32px; text-align:center; background:#ffffff; border-bottom:5px solid #f36f2d;">
+                            <img src="{{ logo_url }}" alt="MiSpot" width="170" style="display:block; margin:0 auto; max-width:170px;">
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:0;">
+                            <div style="background:linear-gradient(135deg,#173653,#244f7e 50%,#5f9d8e); padding:34px 32px; color:#ffffff;">
+                                <div style="display:inline-block; padding:7px 12px; border-radius:999px; background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.20); font-size:12px; font-weight:bold; text-transform:uppercase; letter-spacing:.04em;">
+                                    Atención al cliente
+                                </div>
+
+                                <h1 style="margin:16px 0 10px; font-size:28px; line-height:1.2; color:#ffffff;">
+                                    Consulta recibida correctamente
+                                </h1>
+
+                                <p style="margin:0; font-size:15px; line-height:1.65; color:rgba(255,255,255,0.82);">
+                                    Nuestro equipo revisará tu solicitud y te responderá lo antes posible.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding:34px 32px;">
+                            <p style="margin:0 0 16px; font-size:16px; line-height:1.65;">
+                                Hola <strong>{{ nombre }}</strong>,
+                            </p>
+
+                            <p style="margin:0 0 16px; font-size:16px; line-height:1.65;">
+                                Hemos recibido correctamente tu consulta en el servicio de
+                                <strong>Atención al Cliente de MiSpot</strong>.
+                            </p>
+
+                            <p style="margin:0 0 24px; font-size:16px; line-height:1.65;">
+                                Este mismo correo también ha sido enviado al equipo de soporte para que puedan revisar tu solicitud.
+                            </p>
+
+                            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate; border-spacing:0; background:#f8fbfd; border:1px solid #e2e8f0; border-radius:18px; overflow:hidden; margin:0 0 24px;">
+                                <tr>
+                                    <td style="padding:18px 20px; border-left:5px solid #5f9d8e;">
+                                        <p style="margin:0 0 8px; font-size:15px; line-height:1.5;">
+                                            <strong>Nombre:</strong> {{ nombre }}
+                                        </p>
+
+                                        <p style="margin:0 0 8px; font-size:15px; line-height:1.5;">
+                                            <strong>Correo de contacto:</strong> {{ email_cliente }}
+                                        </p>
+
+                                        <p style="margin:0; font-size:15px; line-height:1.5;">
+                                            <strong>Asunto:</strong> {{ asunto }}
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style="margin:0 0 10px; font-size:16px; line-height:1.65;">
+                                <strong>Mensaje enviado:</strong>
+                            </p>
+
+                            <div style="background:#fff6ef; border:1px solid #ffe1cc; border-left:5px solid #f36f2d; border-radius:18px; padding:18px 20px; margin:0 0 28px; font-size:15px; line-height:1.75; color:#172033;">
+                                {{ mensaje|linebreaksbr }}
+                            </div>
+
+                            <div style="text-align:center; margin:30px 0;">
+                                <a href="{{ site_url|default:'http://127.0.0.1:8000/' }}"
+                                   style="display:inline-block; background:linear-gradient(135deg,#f36f2d,#d95218); color:#ffffff; text-decoration:none; padding:14px 28px; border-radius:999px; font-weight:bold; font-size:15px;">
+                                    Volver a MiSpot
+                                </a>
+                            </div>
+
+                            <p style="margin:28px 0 0; font-size:15px; line-height:1.65; color:#64748b;">
+                                Gracias por contactar con <strong style="color:#172033;">MiSpot</strong>.<br>
+                                Estamos aquí para ayudarte.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="background:#173653; color:rgba(255,255,255,0.72); padding:22px 32px; text-align:center; font-size:12px; line-height:1.6;">
+                            &copy; 2026 MiSpot. Todos los derechos reservados.
+                            <br>
+                            Alojamientos únicos para viajeros y anfitriones.
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

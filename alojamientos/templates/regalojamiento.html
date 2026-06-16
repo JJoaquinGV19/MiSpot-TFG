@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sé anfitrión | MiSpot{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
+{% block content %}
+<section class="ms-pagina py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-11">
+
+                <div class="ms-tarjeta overflow-hidden">
+                    <div class="ms-cabecera-tarjeta">
+                        <div class="row align-items-center g-4">
+                            <div class="col-lg-8">
+                                <span class="ms-etiqueta-clara mb-3">Panel de anfitrión</span>
+                                <h1 class="ms-fuente-negrita mb-3">Anuncia tu alojamiento en MiSpot</h1>
+                                <p class="mb-0 opacity-75 fs-5">
+                                    Publica tu espacio de forma atractiva y empieza a recibir viajeros.
+                                </p>
+                            </div>
+
+                            <div class="col-lg-4 text-lg-end">
+                                <div class="ms-icono-cabecera-anfitrion">
+                                    <i class="fa-solid fa-house-circle-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 p-md-5 bg-white">
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger rounded-4 mb-4">
+                                <h6 class="ms-fuente-negrita mb-2">Hay errores en el formulario</h6>
+                                <div class="small">{{ form.errors }}</div>
+                            </div>
+                        {% endif %}
+
+                        <form method="post" enctype="multipart/form-data" id="form-alojamiento" class="ms-formulario" novalidate>
+                            {% csrf_token %}
+
+                            <div class="row g-4">
+
+                                <div class="col-lg-7">
+                                    <div class="ms-tarjeta-seccion-anfitrion h-100">
+                                        <div class="d-flex align-items-center gap-3 mb-4">
+                                            <div class="ms-icono-sm">
+                                                <i class="fa-solid fa-circle-info"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="ms-fuente-negrita ms-titulo mb-1">Información general</h4>
+                                                <p class="text-muted mb-0">Datos principales del alojamiento.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label fw-bold">Título del alojamiento</label>
+                                            {{ form.titulo }}
+                                            {% if form.titulo.errors %}
+                                                <div class="text-danger small mt-2">{{ form.titulo.errors|first }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">
+                                                <label class="form-label fw-bold">Tipo de espacio</label>
+                                                {{ form.tipo_espacio }}
+                                                {% if form.tipo_espacio.errors %}
+                                                    <div class="text-danger small mt-2">{{ form.tipo_espacio.errors|first }}</div>
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="col-md-6 mb-4">
+                                                <label class="form-label fw-bold">Precio por noche (€)</label>
+                                                {{ form.precio }}
+                                                {% if form.precio.errors %}
+                                                    <div class="text-danger small mt-2">{{ form.precio.errors|first }}</div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label fw-bold">Capacidad máxima</label>
+                                            {{ form.capacidad }}
+                                            <div class="form-text">
+                                                Número máximo de personas que puede alojar.
+                                            </div>
+                                            {% if form.capacidad.errors %}
+                                                <div class="text-danger small mt-2">{{ form.capacidad.errors|first }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label fw-bold">Dirección exacta</label>
+                                            <div class="input-group ms-grupo-direccion-anfitrion">
+                                                {{ form.direccion }}
+                                                <button type="button" class="btn ms-btn-azul fw-bold" id="buscar-direccion">
+                                                    <i class="fa-solid fa-location-crosshairs me-1"></i>
+                                                    Buscar
+                                                </button>
+                                            </div>
+
+                                            {% if form.direccion.errors %}
+                                                <div class="text-danger small mt-2">{{ form.direccion.errors|first }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        {{ form.latitud }}
+                                        {{ form.longitud }}
+
+                                        <div class="mb-4">
+                                            <label class="form-label fw-bold">Vista previa en el mapa</label>
+                                            <div id="mapa-registro" class="ms-mapa-registro"></div>
+                                            <div class="form-text">
+                                                Busca la dirección o mueve el marcador manualmente.
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label class="form-label fw-bold">Descripción</label>
+                                            {{ form.descripcion }}
+                                            {% if form.descripcion.errors %}
+                                                <div class="text-danger small mt-2">{{ form.descripcion.errors|first }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-5">
+
+                                    <div class="ms-tarjeta-seccion-anfitrion mb-4">
+                                        <div class="d-flex align-items-center gap-3 mb-4">
+                                            <div class="ms-icono-sm">
+                                                <i class="fa-solid fa-camera"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="ms-fuente-negrita ms-titulo mb-1">Fotos del alojamiento</h4>
+                                                <p class="text-muted mb-0">Sube imágenes atractivas del espacio.</p>
+                                            </div>
+                                        </div>
+
+                                        <label class="ms-caja-subida w-100 text-center">
+                                            <i class="fa-solid fa-cloud-arrow-up ms-icono-subida"></i>
+                                            <p class="ms-fuente-negrita mb-1">Sube varias imágenes</p>
+                                            <p class="text-muted small mb-3">
+                                                Puedes elegir varias a la vez o ir añadiéndolas poco a poco.
+                                            </p>
+
+                                            {{ form.imagenes }}
+
+                                            <span class="btn ms-btn-suave rounded-pill px-4 fw-bold">
+                                                Elegir fotos
+                                            </span>
+                                        </label>
+
+                                        {% if form.imagenes.errors %}
+                                            <div class="text-danger small mt-2">{{ form.imagenes.errors|first }}</div>
+                                        {% endif %}
+
+                                        <div id="preview-imagenes" class="row g-2 mt-3"></div>
+                                    </div>
+
+                                    <div class="ms-tarjeta-seccion-anfitrion">
+                                        <div class="d-flex align-items-center gap-3 mb-4">
+                                            <div class="ms-icono-sm">
+                                                <i class="fa-solid fa-bell-concierge"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="ms-fuente-negrita ms-titulo mb-1">Servicios incluidos</h4>
+                                                <p class="text-muted mb-0">Selecciona las comodidades disponibles.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-none">
+                                            {{ form.servicios_incluidos }}
+                                        </div>
+
+                                        <div class="row g-3" id="servicios-grid">
+                                            {% for s in servicios %}
+                                                <div class="col-md-6 col-12">
+                                                    <div
+                                                        class="ms-servicio-card h-100"
+                                                        data-id="{{ s.id }}"
+                                                        data-icon="{{ s.icono }}"
+                                                        data-nombre="{{ s.nombre }}"
+                                                    >
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="ms-servicio-icono-box me-3">
+                                                                <i class="fa-solid {{ s.icono }}"></i>
+                                                            </div>
+                                                            <div>
+                                                                <div class="fw-bold">{{ s.nombre }}</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+
+                                        {% if form.servicios_incluidos.errors %}
+                                            <div class="text-danger small mt-2">{{ form.servicios_incluidos.errors|first }}</div>
+                                        {% endif %}
+
+                                        <div class="mt-4">
+                                            <label class="form-label fw-bold">Servicios seleccionados</label>
+                                            <div id="resumen-servicios" class="ms-resumen-servicios">
+                                                <span class="text-muted small">Todavía no has seleccionado servicios.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-5 flex-wrap gap-3">
+                                <a href="{% url 'home' %}" class="btn ms-btn-suave rounded-pill px-4 py-2 fw-bold">
+                                    <i class="fa-solid fa-arrow-left me-2"></i>
+                                    Cancelar
+                                </a>
+
+                                <button type="submit" class="btn ms-btn-principal rounded-pill px-5 py-3 fw-bold">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>
+                                    Publicar alojamiento
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{% static 'js/form_alojamientos.js' %}?v=4"></script>
+{% endblock %}
